@@ -1,0 +1,63 @@
+---
+import LegalPage from '../components/LegalPage.astro';
+import { site } from '../data/site';
+---
+
+<LegalPage
+  title="Terms of use"
+  description="Terms governing use of the Lex Mundus & Cencla website."
+  updated="10 December 2026"
+  breadcrumb="Terms"
+>
+  <p>
+    These terms govern your use of this website. By using the site you accept them. If you do not
+    accept them, please do not use the site.
+  </p>
+
+  <h2>No legal advice</h2>
+  <p>
+    The content on this website is provided for general information only. It is not legal advice
+    and should not be relied upon as such. Reading the site, or sending an enquiry, does not
+    create a lawyer–client relationship. The firm will confirm in writing whether it can act
+    before any engagement begins.
+  </p>
+
+  <h2>Accuracy</h2>
+  <p>
+    We aim to keep the site accurate and current, but the law changes and content may become out
+    of date. We make no warranty that the site is complete, accurate or up to date. Case results,
+    client names and programme details are reproduced as published by the firm and do not
+    guarantee a similar outcome in any other matter.
+  </p>
+
+  <h2>Intellectual property</h2>
+  <p>
+    Unless stated otherwise, the text, layout and design of this website, and the firm's name and
+    crest, belong to Lex Mundus &amp; Cencla. You may read, download and print pages for your own
+    reference. You may not republish, sell or systematically extract content without written
+    permission.
+  </p>
+
+  <h2>Third-party links</h2>
+  <p>
+    The site links to external websites, including the firm's brochure and registration services.
+    We are not responsible for the content or practices of those sites.
+  </p>
+
+  <h2>Limitation of liability</h2>
+  <p>
+    To the extent permitted by law, the firm is not liable for any loss arising from reliance on
+    the general information on this website or from any interruption in its availability.
+  </p>
+
+  <h2>Governing law</h2>
+  <p>
+    These terms are governed by the laws of the Republic of Ghana, and the courts of Ghana have
+    exclusive jurisdiction over any dispute arising from use of the site.
+  </p>
+
+  <h2>Contact</h2>
+  <p>
+    Questions about these terms: <a href={`mailto:${site.email}`}>{site.email}</a>.
+  </p>
+</LegalPage>

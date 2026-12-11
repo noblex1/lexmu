@@ -1,0 +1,554 @@
+---
+import { Image } from 'astro:assets';
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/Icon.astro';
+import { site, memberships, testimonials, firmFacts, formatDate } from '../data/site';
+import heroImage from '../assets/site/cencla-house.jpg';
+import affiliationImage from '../assets/site/office-entrance.jpg';
+import communityImage from '../assets/insights/pvv-fair.jpg';
+
+const [people, insights, events, expertise] = await Promise.all([
+  getCollection('people'),
+  getCollection('insights'),
+  getCollection('events'),
+  getCollection('expertise'),
+]);
+
+const lawyers = people
+  .filter((p) => p.data.group === 'lawyers')
+  .sort((a, b) => a.data.order - b.data.order);
+const featuredPeople = lawyers.slice(0, 4);
+
+const allExpertise = expertise.sort((a, b) => a.data.order - b.data.order);
+
+const sortedInsights = insights.sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+const featuredInsight = sortedInsights.find((i) => i.data.featured) ?? sortedInsights[0];
+const secondaryInsights = sortedInsights.filter((i) => i.id !== featuredInsight.id).slice(0, 3);
+
+const featuredEvent = events.sort((a, b) => b.data.startDate.valueOf() - a.data.startDate.valueOf())[0];
+
+const websiteSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: site.name,
+  url: site.url,
+  potentialAction: {
+    '@type': 'SearchAction',
+    target: `${site.url}/insights?q={search_term_string}`,
+    'query-input': 'required name=search_term_string',
+  },
+};
+
+const heroSlides = [
+  {
+    title: 'Law, without borders.',
+    cta: 'Explore our expertise',
+    href: '/expertise',
+    image: heroImage,
+    alt: 'The Cencla House offices of Lex Mundus & Cencla in Accra',
+  },
+  {
+    title: 'Structured for complexity.',
+    cta: 'About the firm',
+    href: '/firm',
+    image: affiliationImage,
+    alt: "The entrance to Cencla House, the firm's Accra offices",
+  },
+  {
+    title: 'A practice rooted in community.',
+    cta: 'Our pro bono work',
+    href: '/insights/lex-mundus-cencla-engages-community-at-pvv-mini-fair',
+    image: communityImage,
+    alt: 'The PVV Mini-Fair in Accra, where the firm ran a pro bono legal clinic',
+  },
+];
+---
+
+<BaseLayout schema={websiteSchema}>
+  <!-- ============ HERO ============ -->
+  <section class="home-hero" aria-label="Lex Mundus &amp; Cencla" data-hero-carousel>
+    <h1 class="sr-only">Lex Mundus &amp; Cencla — Attorneys at Law and Security Consultants</h1>
+    <div class="home-hero__slides">
+      {heroSlides.map((slide, i) => (
+        <div
+          class:list={['home-hero__slide', { 'is-active': i === 0 }]}
+          data-hero-slide
+          aria-hidden={i === 0 ? 'false' : 'true'}
+        >
+          <div class="home-hero__media">
+            <Image
+              src={slide.image}
+              alt={slide.alt}
+              widths={[720, 1080, 1600]}
+              sizes="(max-width: 1300px) 100vw, 1300px"
+              loading="eager"
+              fetchpriority={i === 0 ? 'high' : 'low'}
+              format="webp"
+              quality={78}
+            />
+          </div>
+          <div class="home-hero__inner">
+            <p class="home-hero__title">{slide.title}</p>
+            <a class="home-hero__cta" href={slide.href}>
+              {slide.cta}
+              <Icon name="arrow-right" size={14} class="arrow" />
+            </a>
+          </div>
+        </div>
+      ))}
+    </div>
+
+    <div class="home-hero__dots" role="group" aria-label="Featured stories">
+      {heroSlides.map((slide, i) => (
+        <button
+          class="home-hero__dot"
+          type="button"
+          data-hero-dot
+          aria-label={`Show slide ${i + 1}: ${slide.title}`}
+          aria-current={i === 0 ? 'true' : undefined}
+        ></button>
+      ))}
+    </div>
+  </section>
+
+  <!-- ============ INTRODUCTION ============ -->
+  <section class="section" aria-labelledby="intro-title">
+    <div class="container">
+      <div class="intro-grid">
+        <div class="intro-grid__aside" data-reveal>
+          <span class="eyebrow">Our Firm</span>
+          <p class="small muted" style="max-width:24ch">
+            We are a firm of international commercial lawyers, mediators, arbitrators, notary
+            publics and subject-matter experts.
+          </p>
+          <span class="section-index">01 / 06</span>
+        </div>
+
+        <div>
+          <h2 class="intro-grid__statement" id="intro-title" data-reveal>
+            Structured for complexity.<br />
+            Practised <em>across borders.</em>
+          </h2>
+          <div class="intro-grid__body" data-reveal-group>
+            <p data-reveal>
+              Lex Mundus &amp; Cencla is structured around senior partners supported by practising
+              consultants and counsellors with wide expertise across sectors and industries. Our
+              partners have consulted for organisations including the World Bank.
+            </p>
+            <p data-reveal>
+              Our lawyers have studied at leading institutions and bring academic depth to
+              commercial practice. We describe ourselves simply: <strong>we are law
+              international.</strong>
+            </p>
+          </div>
+          <div class="intro-grid__footer" data-reveal>
+            <a class="link" href="/firm">
+              About the firm <Icon name="arrow-up-right" size={12} class="arrow" />
+            </a>
+            <a class="link" href={site.brochure} download>
+              Firm brochure <Icon name="download" size={13} class="arrow" />
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="facts-strip" data-reveal>
+        {firmFacts.map((fact) => (
+          <div class="fact">
+            <span class="fact__value">{fact.value}</span>
+            <span class="fact__label">{fact.label}</span>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ EXPERTISE ============ -->
+  <section class="section section--paper-soft" aria-labelledby="expertise-title">
+    <div class="container">
+      <div class="section-head">
+        <div data-reveal>
+          <span class="eyebrow">Expertise</span>
+          <h2 id="expertise-title">Advice for the questions that cross jurisdictions.</h2>
+        </div>
+        <div class="section-head__aside" data-reveal>
+          <p>
+            Eight areas of practice, from international arbitration and financial crime to
+            surrogacy, property and legal education.
+          </p>
+          <a class="link" href="/expertise">All expertise <Icon name="arrow-right" size={13} class="arrow" /></a>
+        </div>
+      </div>
+
+      <div class="expertise-list" data-reveal-group>
+        {allExpertise.map((item, i) => (
+          <a class="expertise-row" href={`/expertise/${item.id}`} data-reveal>
+            <span class="expertise-row__num">{String(i + 1).padStart(2, '0')}</span>
+            <span class="expertise-row__title">{item.data.title}</span>
+            <span class="expertise-row__desc">{item.data.summary}</span>
+            <span class="expertise-row__arrow" aria-hidden="true">
+              <Icon name="arrow-up-right" size={14} />
+            </span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ INSIGHTS ============ -->
+  <section class="section" aria-labelledby="insights-title">
+    <div class="container">
+      <div class="section-head">
+        <div data-reveal>
+          <span class="eyebrow">Insights</span>
+          <h2 id="insights-title">Writing from the practice.</h2>
+        </div>
+        <div class="section-head__aside" data-reveal>
+          <p>Publications, commentary and firm news on arbitration, trade, security and family law.</p>
+          <a class="link" href="/insights">All insights <Icon name="arrow-right" size={13} class="arrow" /></a>
+        </div>
+      </div>
+
+      <div class="insight-feature">
+        <div class="insight-feature__panel" data-reveal>
+          <div>
+            <span class="eyebrow">{featuredInsight.data.category}</span>
+            <h3 class="insight-feature__title">
+              <a href={`/insights/${featuredInsight.id}`} style="text-decoration:none">
+                {featuredInsight.data.title}
+              </a>
+            </h3>
+          </div>
+          <div>
+            <div class="insight-feature__meta">
+              <span>{formatDate(featuredInsight.data.date)}</span>
+              <span>{featuredInsight.data.author}</span>
+            </div>
+            <a
+              class="link"
+              href={`/insights/${featuredInsight.id}`}
+              style="color:var(--paper);margin-top:22px"
+            >
+              Read the insight <Icon name="arrow-right" size={13} class="arrow" />
+            </a>
+          </div>
+        </div>
+
+        <div class="insight-feature__list" data-reveal>
+          {secondaryInsights.map((insight) => (
+            <article>
+              <a class="insight-list-item" href={`/insights/${insight.id}`}>
+                <div class="insight-list-item__meta">
+                  <span>{insight.data.category}</span>
+                  <span>{formatDate(insight.data.date)}</span>
+                </div>
+                <h3 class="insight-list-item__title">{insight.data.title}</h3>
+                <p class="insight-list-item__desc">{insight.data.description}</p>
+              </a>
+            </article>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PEOPLE ============ -->
+  <section class="section section--paper-soft" aria-labelledby="people-title">
+    <div class="container">
+      <div class="section-head">
+        <div data-reveal>
+          <span class="eyebrow">Our People</span>
+          <h2 id="people-title">Lawyers, mediators and specialists.</h2>
+        </div>
+        <div class="section-head__aside" data-reveal>
+          <p>
+            Senior partners supported by practising consultants and counsellors across law,
+            security, medicine, diplomacy and technology.
+          </p>
+          <a class="link" href="/people">Full directory <Icon name="arrow-right" size={13} class="arrow" /></a>
+        </div>
+      </div>
+
+      <div class="people-grid" data-reveal-group>
+        {featuredPeople.map((person) => (
+          <a class="person-card" href={`/people/${person.id}`} data-reveal>
+            <div class="person-card__media">
+              <Image
+                src={person.data.portrait}
+                alt={`Portrait of ${person.data.name}`}
+                widths={[280, 420]}
+                sizes="(max-width: 760px) 45vw, 22vw"
+                loading="lazy"
+              />
+            </div>
+            <h3 class="person-card__name">{person.data.name}</h3>
+            <p class="person-card__role">{person.data.role}</p>
+            <span class="person-card__group">View profile</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ EVENT ============ -->
+  {featuredEvent && (
+    <section class="event-strip" aria-labelledby="event-title">
+      <div class="container event-strip__inner">
+        <div data-reveal>
+          <span class="eyebrow">Events &amp; training</span>
+          <h2 id="event-title">{featuredEvent.data.title}</h2>
+          <p class="muted">{featuredEvent.data.summary}</p>
+        </div>
+        <div class="event-strip__meta" data-reveal>
+          <div>
+            <span class="label">Dates</span>
+            <span class="value">{featuredEvent.data.dateDisplay}</span>
+          </div>
+          <div>
+            <span class="label">Format</span>
+            <span class="value">{featuredEvent.data.format}</span>
+          </div>
+          <a class="btn btn--ghost" href={`/events/${featuredEvent.id}`}>
+            Event details <Icon name="arrow-right" size={13} class="arrow" />
+          </a>
+        </div>
+      </div>
+    </section>
+  )}
+
+  <!-- ============ INTERNATIONAL ============ -->
+  <section class="section section--ink" aria-labelledby="international-title">
+    <div class="container affiliation-grid">
+      <div class="affiliation-copy" data-reveal>
+        <span class="eyebrow">International</span>
+        <h2 id="international-title">A practice with <em>global</em> institutional ties.</h2>
+        <p>
+          Our lawyers sit within international dispute-resolution institutions and professional
+          networks. That reach informs how we advise on cross-border commerce, arbitration and
+          security — and who we can bring to a matter.
+        </p>
+        <ul class="membership-list">
+          {memberships.map((m) => (
+            <li>
+              <span class="abbr">{m.short}</span>
+              <span class="name">{m.name}</span>
+              <span class="place">{m.place}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div class="affiliation-media" data-reveal>
+        <Image
+          src={affiliationImage}
+          alt="The entrance to Cencla House, the firm's Accra offices"
+          widths={[560, 900]}
+          sizes="(max-width: 1024px) 90vw, 40vw"
+          loading="lazy"
+        />
+        <div class="affiliation-media__caption">Cencla House · Haatso-Mabey, Accra</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ TESTIMONIALS ============ -->
+  <section class="section" aria-labelledby="clients-title">
+    <div class="container">
+      <div class="section-head">
+        <div data-reveal>
+          <span class="eyebrow">In their words</span>
+          <h2 id="clients-title">What clients say.</h2>
+        </div>
+        <div class="section-head__aside" data-reveal>
+          <p>Testimonials published by the firm, reproduced without alteration.</p>
+        </div>
+      </div>
+
+      <div class="testimonial-wrap" data-testimonials data-reveal>
+        <div class="testimonial-nav" role="tablist" aria-label="Client testimonials">
+          {testimonials.map((t, i) => (
+            <button
+              class="testimonial-tab"
+              type="button"
+              role="tab"
+              aria-selected={i === 0 ? 'true' : 'false'}
+              aria-controls={`testimonial-panel-${i}`}
+              id={`testimonial-tab-${i}`}
+              tabindex={i === 0 ? 0 : -1}
+              data-testimonial-tab
+            >
+              <span class="n">{String(i + 1).padStart(2, '0')}</span>
+              <span class="who">{t.name}</span>
+            </button>
+          ))}
+        </div>
+
+        <div class="testimonial-panels">
+          {testimonials.map((t, i) => (
+            <div
+              class="testimonial-panel"
+              role="tabpanel"
+              id={`testimonial-panel-${i}`}
+              aria-labelledby={`testimonial-tab-${i}`}
+              hidden={i !== 0}
+              data-testimonial-panel
+            >
+              <blockquote>{t.quote}</blockquote>
+              <footer>
+                <cite>
+                  <strong>{t.name}</strong>
+                  <span>{t.title}</span>
+                </cite>
+              </footer>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CLOSING ============ -->
+  <section class="section closing" aria-labelledby="closing-title">
+    <div class="container closing__grid">
+      <div data-reveal>
+        <span class="eyebrow">Contact</span>
+        <h2 id="closing-title">Bring us the matter that <em>crosses borders.</em></h2>
+      </div>
+      <div class="closing__aside" data-reveal>
+        <p>
+          Speak with the firm about a transaction, a dispute, a recovery or an international
+          family matter. We respond in confidence.
+        </p>
+        <a class="btn btn--light" href="/contact">
+          Start a conversation <Icon name="arrow-right" size={13} class="arrow" />
+        </a>
+        <div class="small" style="color:rgba(255,248,242,.75)">
+          <a href={`mailto:${site.email}`} style="color:inherit">{site.email}</a><br />
+          <a href={site.phones[0].href} style="color:inherit">{site.phones[0].label}</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .facts-strip {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    border-top: 1px solid var(--line);
+    margin-top: clamp(40px, 5vw, 80px);
+  }
+
+  .fact {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 26px 0 0;
+    border-right: 1px solid var(--line);
+    padding-right: 20px;
+  }
+
+  .fact:last-child {
+    border-right: 0;
+  }
+
+  .fact:not(:first-child) {
+    padding-left: clamp(16px, 2.4vw, 36px);
+  }
+
+  .fact__value {
+    font-family: var(--font-serif);
+    font-size: clamp(1.9rem, 3.4vw, 3.2rem);
+    line-height: 1;
+    letter-spacing: -0.03em;
+  }
+
+  .fact__label {
+    font-size: 9.5px;
+    font-weight: 550;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .event-strip {
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    padding-block: clamp(40px, 5vw, 70px);
+    background: var(--paper);
+  }
+
+  .event-strip__inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.7fr);
+    gap: clamp(26px, 5vw, 80px);
+    align-items: end;
+  }
+
+  .event-strip h2 {
+    font-size: clamp(1.7rem, 2.8vw, 2.8rem);
+    margin-block: 14px 16px;
+    max-width: 20ch;
+  }
+
+  .event-strip p {
+    max-width: 56ch;
+    font-size: 0.92rem;
+  }
+
+  .event-strip__meta {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px 26px;
+    align-items: end;
+  }
+
+  .event-strip__meta .label {
+    display: block;
+    font-size: 8.5px;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 4px;
+  }
+
+  .event-strip__meta .value {
+    font-family: var(--font-serif);
+    font-size: 1.05rem;
+  }
+
+  .event-strip__meta .btn {
+    grid-column: 1 / -1;
+    justify-self: start;
+  }
+
+  @media (max-width: 860px) {
+    .event-strip__inner {
+      grid-template-columns: 1fr;
+      gap: 30px;
+    }
+
+    .facts-strip {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .fact:nth-child(2) {
+      border-right: 0;
+    }
+
+    .fact:nth-child(n + 3) {
+      border-top: 1px solid var(--line);
+      margin-top: 8px;
+    }
+
+    .fact:not(:first-child) {
+      padding-left: 0;
+    }
+
+    .fact:nth-child(even) {
+      padding-left: 18px;
+    }
+  }
+</style>

@@ -1,0 +1,282 @@
+---
+import { Image } from 'astro:assets';
+import { getCollection } from 'astro:content';
+import { site, navigation, expertiseGroups } from '../data/site';
+import Icon from './Icon.astro';
+import Crest from '../assets/site/crest-ink.png';
+
+const [people, insights] = await Promise.all([getCollection('people'), getCollection('insights')]);
+
+const byOrder = (a: any, b: any) => a.data.order - b.data.order;
+const lawyers = people.filter((p) => p.data.group === 'lawyers').sort(byOrder);
+const consultants = people.filter((p) => p.data.group === 'consultants').sort(byOrder);
+const featuredPerson = lawyers.find((p) => p.data.featured) ?? lawyers[0];
+
+const latestInsights = insights
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
+  .slice(0, 4);
+const featuredInsight =
+  insights.find((i) => i.data.featured) ?? latestInsights[0];
+
+const totalExpertise = expertiseGroups.reduce((n, g) => n + g.items.length, 0);
+---
+
+<header
+  class:list={['site-header', { 'site-header--align-hero': Astro.url.pathname === '/' }]}
+  data-site-header
+>
+  <div class="header-shell header-shell--grid">
+    <a class="brand" href="/" aria-label="Lex Mundus & Cencla — home">
+      <Image
+        src={Crest}
+        alt=""
+        class="brand__crest"
+        widths={[36, 72]}
+        sizes="36px"
+        loading="eager"
+      />
+      <span class="brand__text">
+        <span class="brand__name">Lex Mundus &amp; Cencla</span>
+      </span>
+    </a>
+
+    <nav class="primary-nav" aria-label="Primary">
+      {
+        navigation
+          .filter((item) => item.label !== 'Home' && item.label !== 'Contact')
+          .map((item) =>
+            item.panel ? (
+              <div class="nav-item" data-nav-item={item.panel}>
+                <button
+                  class="nav-link"
+                  type="button"
+                  aria-expanded="false"
+                  aria-controls={`panel-${item.panel}`}
+                  data-nav-trigger={item.panel}
+                >
+                  {item.label}
+                  <Icon name="chevron-down" size={8} stroke={1.6} class="chev" />
+                </button>
+              </div>
+            ) : (
+              <div class="nav-item">
+                <a
+                  class="nav-link"
+                  href={item.href}
+                  aria-current={Astro.url.pathname === item.href ? 'page' : undefined}
+                >
+                  {item.label}
+                </a>
+              </div>
+            )
+          )
+      }
+    </nav>
+
+    <div class="header-actions">
+      <button class="header-search" type="button" data-search-open aria-label="Search the site">
+        <Icon name="search" size={19} stroke={1.4} />
+      </button>
+      <a
+        class="header-contact"
+        href="/contact"
+        aria-current={Astro.url.pathname === '/contact' ? 'page' : undefined}
+      >
+        Contact
+      </a>
+      <button
+        class="menu-toggle"
+        type="button"
+        aria-expanded="false"
+        aria-controls="mobile-menu"
+        data-menu-open
+        aria-label="Open menu"
+      >
+        <span class="menu-toggle__bars"><span></span><span></span><span></span></span>
+        <span class="menu-toggle__label">Menu</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Mega panels -->
+  <div class="nav-panel" id="panel-people" data-nav-panel="people">
+    <div class="container nav-panel__inner">
+      <div class="nav-panel__intro">
+        <span class="eyebrow">Our People</span>
+        <h2>Lawyers and specialists<br />across disciplines.</h2>
+        <p>
+          International commercial lawyers, mediators, arbitrators, notary publics and
+          subject-matter experts.
+        </p>
+        <a class="link" href="/people">View the directory <Icon name="arrow-right" size={13} class="arrow" /></a>
+      </div>
+      <div class="nav-panel__cols">
+        <div class="nav-panel__group">
+          <h3>Lawyers</h3>
+          <ul>
+            {lawyers.slice(0, 7).map((p) => (
+              <li><a href={`/people/${p.id}`}>{p.data.name}</a></li>
+            ))}
+          </ul>
+        </div>
+        <div class="nav-panel__group">
+          <h3>Consultants &amp; Specialists</h3>
+          <ul>
+            {consultants.slice(0, 7).map((p) => (
+              <li><a href={`/people/${p.id}`}>{p.data.name}</a></li>
+            ))}
+          </ul>
+        </div>
+      </div>
+      {featuredPerson && (
+        <div class="nav-panel__feature">
+          <div>
+            <span class="eyebrow">Featured</span>
+            <a class="nav-panel__feature-title" href={`/people/${featuredPerson.id}`}>
+              {featuredPerson.data.name}
+            </a>
+            <div class="nav-panel__feature-image">
+              <Image src={featuredPerson.data.portrait} alt={featuredPerson.data.name} widths={[320]} sizes="220px" />
+            </div>
+          </div>
+          <a class="link" href="/contact">Contact the firm <Icon name="arrow-up-right" size={12} class="arrow" /></a>
+        </div>
+      )}
+    </div>
+  </div>
+
+  <div class="nav-panel" id="panel-expertise" data-nav-panel="expertise">
+    <div class="container nav-panel__inner">
+      <div class="nav-panel__intro">
+        <span class="eyebrow">Expertise</span>
+        <h2>Legal depth,<br />across borders.</h2>
+        <p>{totalExpertise} areas of practice spanning trade, security, disputes, business and society.</p>
+        <a class="link" href="/expertise">All expertise <Icon name="arrow-right" size={13} class="arrow" /></a>
+      </div>
+      <div class="nav-panel__cols">
+        {expertiseGroups.map((group) => (
+          <div class="nav-panel__group">
+            <h3>{group.title}</h3>
+            <ul>
+              {group.items.map((item) => (
+                <li><a href={item.href}>{item.label}</a></li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+      {featuredInsight && (
+        <div class="nav-panel__feature">
+          <div>
+            <span class="eyebrow">Latest insight</span>
+            <a class="nav-panel__feature-title" href={`/insights/${featuredInsight.id}`}>
+              {featuredInsight.data.title}
+            </a>
+            <div class="nav-panel__feature-image">
+              {featuredInsight.data.image && (
+                <Image src={featuredInsight.data.image} alt="" widths={[320]} sizes="220px" />
+              )}
+            </div>
+          </div>
+          <a class="link" href="/insights">Read insights <Icon name="arrow-up-right" size={12} class="arrow" /></a>
+        </div>
+      )}
+    </div>
+  </div>
+
+  <div class="nav-panel" id="panel-insights" data-nav-panel="insights">
+    <div class="container nav-panel__inner">
+      <div class="nav-panel__intro">
+        <span class="eyebrow">Insights</span>
+        <h2>Analysis, commentary<br />and publication.</h2>
+        <p>Legal writing from the firm on arbitration, trade, security, family law and practice.</p>
+        <a class="link" href="/insights">All insights <Icon name="arrow-right" size={13} class="arrow" /></a>
+      </div>
+      <div class="nav-panel__cols" style="grid-template-columns:1fr">
+        <div class="nav-panel__group">
+          <h3>Latest</h3>
+          <ul>
+            {latestInsights.map((i) => (
+              <li>
+                <a href={`/insights/${i.id}`}>
+                  <span>{i.data.title}</span>
+                  <span class="small muted" style="white-space:nowrap">{i.data.category}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+      <div class="nav-panel__feature">
+        <div>
+          <span class="eyebrow">Browse</span>
+          <ul style="list-style:none;display:grid;gap:10px;margin-top:14px">
+            <li><a class="link" href="/insights?category=Publications">Publications</a></li>
+            <li><a class="link" href="/insights?category=Commentary">Commentary</a></li>
+            <li><a class="link" href="/insights?category=News">News</a></li>
+          </ul>
+        </div>
+        <a class="link" href="/events">Events <Icon name="arrow-up-right" size={12} class="arrow" /></a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mobile menu -->
+  <div class="mobile-menu" id="mobile-menu" data-mobile-menu hidden>
+    <div class="mobile-menu__bar">
+      <a class="brand" href="/">
+        <Image src={Crest} alt="" class="brand__crest" widths={[36]} sizes="36px" />
+        <span class="brand__text">
+          <span class="brand__name">Lex Mundus &amp; Cencla</span>
+        </span>
+      </a>
+      <button class="dialog-close" type="button" data-menu-close aria-label="Close menu">
+        <Icon name="close" size={16} />
+      </button>
+    </div>
+    <div class="mobile-menu__body">
+      <ul class="mobile-menu__primary">
+        {
+          navigation.map((item, i) => (
+            <li>
+              {item.panel ? (
+                <details>
+                  <summary class="mobile-menu__link" style="list-style:none;cursor:pointer">
+                    {item.label}
+                    <span class="num">0{i + 1}</span>
+                  </summary>
+                  <div class="mobile-menu__sub">
+                    <a href={item.href} style="font-weight:600">Overview</a>
+                    {item.panel === 'people' &&
+                      [...lawyers.slice(0, 4)].map((p) => (
+                        <a href={`/people/${p.id}`}>{p.data.name}</a>
+                      ))}
+                    {item.panel === 'expertise' &&
+                      expertiseGroups.flatMap((g) =>
+                        g.items.map((x) => <a href={x.href}>{x.label}</a>)
+                      )}
+                    {item.panel === 'insights' &&
+                      latestInsights.map((x) => <a href={`/insights/${x.id}`}>{x.data.title}</a>)}
+                  </div>
+                </details>
+              ) : (
+                <a class="mobile-menu__link" href={item.href}>
+                  {item.label}
+                  <span class="num">0{i + 1}</span>
+                </a>
+              )}
+            </li>
+          ))
+        }
+      </ul>
+      <div class="mobile-menu__footer">
+        <a href={`mailto:${site.email}`}>{site.email}</a>
+        <a href={site.phones[0].href}>{site.phones[0].label}</a>
+        <span>{site.address.lines.slice(0, 3).join(', ')}</span>
+        <a class="btn" href="/contact" style="margin-top:8px;align-self:flex-start">
+          Speak to us <Icon name="arrow-right" size={13} class="arrow" />
+        </a>
+      </div>
+    </div>
+  </div>
+</header>

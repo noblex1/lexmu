@@ -1,0 +1,172 @@
+---
+import { Image } from 'astro:assets';
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import Icon from '../../components/Icon.astro';
+import { site } from '../../data/site';
+
+const people = (await getCollection('people')).sort((a, b) => a.data.order - b.data.order);
+const lawyers = people.filter((p) => p.data.group === 'lawyers');
+const consultants = people.filter((p) => p.data.group === 'consultants');
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  name: 'People — Lex Mundus & Cencla',
+  url: `${site.url}/people`,
+  about: { '@id': `${site.url}/#organization` },
+};
+---
+
+<BaseLayout
+  title="People"
+  description="The lawyers, mediators, arbitrators and specialists of Lex Mundus & Cencla — an international practice in Accra, Ghana."
+  schema={schema}
+>
+  <section class="page-hero page-hero--paper" aria-labelledby="page-title">
+    <div class="container">
+      <Breadcrumbs items={[{ label: 'People' }]} />
+      <div class="page-hero__grid">
+        <div>
+          <span class="eyebrow">Our People</span>
+          <h1 id="page-title">The people behind the practice.</h1>
+          <p class="page-hero__summary">
+            International commercial lawyers, mediators, arbitrators, notary publics and
+            subject-matter experts — supported by consultants across security, medicine,
+            diplomacy and technology.
+          </p>
+        </div>
+        <div class="page-hero__aside">
+          <div>
+            <div class="label">Lawyers</div>
+            <div class="value">{String(lawyers.length).padStart(2, '0')} counsel</div>
+          </div>
+          <div>
+            <div class="label">Specialists</div>
+            <div class="value">{String(consultants.length).padStart(2, '0')} consultants</div>
+          </div>
+          <div>
+            <div class="label">Based in</div>
+            <div class="value">Accra, Ghana</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-label="People directory" data-filter-root>
+    <div class="container">
+      <div class="filter-bar">
+        <div class="filter-tabs" role="group" aria-label="Filter people">
+          <button class="filter-btn" type="button" data-filter="all" aria-pressed="true">All</button>
+          <button class="filter-btn" type="button" data-filter="lawyers" aria-pressed="false">Lawyers</button>
+          <button class="filter-btn" type="button" data-filter="consultants" aria-pressed="false">Consultants</button>
+        </div>
+        <div class="filter-search">
+          <Icon name="search" size={14} stroke={1.5} />
+          <label class="visually-hidden" for="people-search">Search people</label>
+          <input
+            id="people-search"
+            type="search"
+            placeholder="Search by name, role or focus"
+            autocomplete="off"
+            data-filter-input
+          />
+        </div>
+        <span class="filter-count" data-filter-count aria-live="polite">{people.length} results</span>
+      </div>
+
+      <div class="people-grid" data-filter-grid>
+        {people.map((person) => (
+          <a
+            class="person-card"
+            href={`/people/${person.id}`}
+            data-filter-item
+            data-groups={person.data.group}
+            data-name={person.data.name}
+            data-text={`${person.data.name} ${person.data.role} ${person.data.focus.join(' ')} ${person.data.credentials.join(' ')}`}
+          >
+            <div class="person-card__media">
+              <Image
+                src={person.data.portrait}
+                alt={`Portrait of ${person.data.name}`}
+                widths={[280, 420, 600]}
+                sizes="(max-width: 420px) 90vw, (max-width: 760px) 45vw, (max-width: 1180px) 30vw, 22vw"
+                loading="lazy"
+              />
+            </div>
+            <h2 class="person-card__name">{person.data.name}</h2>
+            <p class="person-card__role">{person.data.role}</p>
+            <span class="person-card__group">
+              {person.data.group === 'lawyers' ? 'Lawyer' : 'Consultant'}
+            </span>
+          </a>
+        ))}
+      </div>
+
+      <p class="empty-state" data-filter-empty hidden>
+        No people match that search. Try another name or focus area.
+      </p>
+
+      <p class="small muted" style="margin-top:clamp(30px,4vw,52px);max-width:64ch">
+        Profiles are compiled from information published by the firm. Where a full biography or
+        curriculum vitae is not published, the firm can provide it on request.
+      </p>
+    </div>
+  </section>
+
+  <section class="section section--ink" aria-labelledby="join-title">
+    <div class="container people-cta">
+      <div data-reveal>
+        <span class="eyebrow">Careers</span>
+        <h2 id="join-title">Join the practice.</h2>
+        <p>
+          We are a firm of international commercial lawyers, mediators, arbitrators, notary
+          publics and subject-matter experts. If that describes your work, we would like to hear
+          from you.
+        </p>
+      </div>
+      <div data-reveal>
+        <a class="btn btn--light" href={`mailto:${site.email}?subject=Enquiry%20—%20joining%20Lex%20Mundus%20%26%20Cencla`}>
+          Write to the firm <Icon name="arrow-right" size={13} class="arrow" />
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+
+  .people-cta {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) auto;
+    gap: clamp(24px, 4vw, 60px);
+    align-items: end;
+  }
+
+  .people-cta h2 {
+    margin-block: 16px 18px;
+  }
+
+  .people-cta p {
+    color: rgba(244, 240, 231, 0.68);
+    max-width: 58ch;
+    font-size: 0.95rem;
+    line-height: 1.7;
+  }
+
+  @media (max-width: 760px) {
+    .people-cta {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

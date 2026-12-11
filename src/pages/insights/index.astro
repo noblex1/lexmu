@@ -1,0 +1,291 @@
+---
+import { Image } from 'astro:assets';
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import Icon from '../../components/Icon.astro';
+import { site, formatDate } from '../../data/site';
+
+const insights = (await getCollection('insights')).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+const featured = insights.find((i) => i.data.featured) ?? insights[0];
+const rest = insights.filter((i) => i.id !== featured.id);
+
+const categories = ['Publications', 'Commentary', 'News'];
+const counts = Object.fromEntries(
+  categories.map((c) => [c, insights.filter((i) => i.data.category === c).length])
+);
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'Blog',
+  name: 'Insights — Lex Mundus & Cencla',
+  url: `${site.url}/insights`,
+  publisher: { '@id': `${site.url}/#organization` },
+};
+---
+
+<BaseLayout
+  title="Insights"
+  description="Legal articles, publications, analysis and firm news from Lex Mundus & Cencla — arbitration, trade, security, family law and practice."
+  schema={schema}
+>
+  <section class="page-hero page-hero--paper" aria-labelledby="page-title">
+    <div class="container">
+      <Breadcrumbs items={[{ label: 'Insights' }]} />
+      <div class="page-hero__grid">
+        <div>
+          <span class="eyebrow">Our Insight</span>
+          <h1 id="page-title">Writing from the practice.</h1>
+          <p class="page-hero__summary">
+            Publications, commentary and firm news — on arbitration, international trade, cyber
+            security, capital markets, surrogacy and the practice of law.
+          </p>
+        </div>
+        <div class="page-hero__aside">
+          <div>
+            <div class="label">Published</div>
+            <div class="value">{insights.length} insights</div>
+          </div>
+          <div>
+            <div class="label">Since</div>
+            <div class="value">{insights[insights.length - 1]?.data.date.getFullYear() ?? '—'}</div>
+          </div>
+          <div>
+            <div class="label">Categories</div>
+            <div class="value">Publications · Commentary · News</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" data-filter-root>
+    <div class="container">
+      <div class="filter-bar">
+        <div class="filter-tabs" role="group" aria-label="Filter insights by category">
+          <button class="filter-btn" type="button" data-filter="all" aria-pressed="true">All</button>
+          {categories.map((c) => (
+            <button class="filter-btn" type="button" data-filter={c} aria-pressed="false">
+              {c} <span style="opacity:.55">{counts[c]}</span>
+            </button>
+          ))}
+        </div>
+        <div class="filter-search">
+          <Icon name="search" size={14} stroke={1.5} />
+          <label class="visually-hidden" for="insight-search">Search insights</label>
+          <input
+            id="insight-search"
+            type="search"
+            placeholder="Search insights"
+            autocomplete="off"
+            data-filter-input
+          />
+        </div>
+        <div style="display:flex;align-items:center;gap:18px">
+          <span class="filter-count" data-filter-count aria-live="polite">{insights.length} results</span>
+          <label class="sort-label">
+            <span class="visually-hidden">Sort insights</span>
+            <select data-filter-sort aria-label="Sort insights">
+              <option value="newest">Newest first</option>
+              <option value="oldest">Oldest first</option>
+            </select>
+          </label>
+        </div>
+      </div>
+
+      <!-- Featured -->
+      <article class="insights-featured" data-filter-item data-groups={featured.data.category} data-name={featured.data.title} data-date={featured.data.date.toISOString()} data-text={`${featured.data.title} ${featured.data.description} ${featured.data.category}`}>
+        <a class="insights-featured__media" href={`/insights/${featured.id}`} tabindex="-1" aria-hidden="true">
+          {featured.data.image && (
+            <Image
+              src={featured.data.image}
+              alt=""
+              widths={[720, 1080, 1400]}
+              sizes="(max-width: 900px) 90vw, 55vw"
+              loading="eager"
+              format="webp"
+              quality={78}
+            />
+          )}
+        </a>
+        <div class="insights-featured__body">
+          <div class="insight-card__meta">
+            <span>{featured.data.category}</span>
+            <span>{formatDate(featured.data.date)}</span>
+          </div>
+          <h2><a href={`/insights/${featured.id}`}>{featured.data.title}</a></h2>
+          <p>{featured.data.description}</p>
+          <a class="link" href={`/insights/${featured.id}`}>
+            Read the insight <Icon name="arrow-right" size={13} class="arrow" />
+          </a>
+        </div>
+      </article>
+
+      <div class="insights-grid" data-filter-grid id="insights-grid">
+        {rest.map((insight) => (
+          <a
+            class="insight-card"
+            href={`/insights/${insight.id}`}
+            data-filter-item
+            data-groups={insight.data.category}
+            data-name={insight.data.title}
+            data-date={insight.data.date.toISOString()}
+            data-text={`${insight.data.title} ${insight.data.description} ${insight.data.category}`}
+          >
+            <div class="insight-card__media">
+              {insight.data.image && (
+                <Image
+                  src={insight.data.image}
+                  alt=""
+                  widths={[400, 640, 900]}
+                  sizes="(max-width: 760px) 90vw, (max-width: 1180px) 45vw, 30vw"
+                  loading="lazy"
+                />
+              )}
+            </div>
+            <div class="insight-card__meta">
+              <span>{insight.data.category}</span>
+              <span>{formatDate(insight.data.date)}</span>
+            </div>
+            <h2 class="insight-card__title">{insight.data.title}</h2>
+            <p class="insight-card__desc">{insight.data.description}</p>
+            <div class="insight-card__foot">Read more</div>
+          </a>
+        ))}
+      </div>
+
+      <p class="empty-state" data-filter-empty hidden>
+        No insights match that search. Try another topic or category.
+      </p>
+    </div>
+  </section>
+
+  <section class="section section--ink" aria-labelledby="insights-cta">
+    <div class="container insights-cta">
+      <div data-reveal>
+        <span class="eyebrow">Stay informed</span>
+        <h2 id="insights-cta">Need analysis on a specific question?</h2>
+        <p>
+          The firm publishes on the areas it practises. For commentary, a briefing or a
+          publication enquiry, contact us directly.
+        </p>
+      </div>
+      <div data-reveal>
+        <a class="btn btn--light" href="/contact">
+          Contact the firm <Icon name="arrow-right" size={13} class="arrow" />
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+
+  .sort-label select {
+    border: 0;
+    border-bottom: 1px solid var(--line-strong);
+    background: transparent;
+    padding: 6px 18px 6px 0;
+    font-size: 10px;
+    font-weight: 550;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    border-radius: 0;
+  }
+
+  .insights-featured {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+    gap: clamp(24px, 4vw, 60px);
+    align-items: center;
+    padding-bottom: clamp(38px, 5vw, 64px);
+    margin-bottom: clamp(34px, 4vw, 56px);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .insights-featured__media {
+    display: block;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    background: var(--paper-deep);
+  }
+
+  .insights-featured__media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.9s var(--ease-out);
+  }
+
+  .insights-featured:hover .insights-featured__media img {
+    transform: scale(1.03);
+  }
+
+  .insights-featured__body h2 {
+    font-size: clamp(1.9rem, 3.2vw, 3.2rem);
+    line-height: 1.05;
+    margin-block: 14px 16px;
+    max-width: 20ch;
+  }
+
+  .insights-featured__body h2 a {
+    text-decoration: none;
+  }
+
+  .insights-featured__body h2 a:hover {
+    color: var(--clay);
+  }
+
+  .insights-featured__body > p {
+    color: var(--muted);
+    font-size: 0.95rem;
+    line-height: 1.65;
+    max-width: 52ch;
+    margin-bottom: 24px;
+  }
+
+  .insight-card[hidden],
+  .insights-featured[hidden] {
+    display: none;
+  }
+
+  .insights-cta {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) auto;
+    gap: clamp(24px, 4vw, 60px);
+    align-items: end;
+  }
+
+  .insights-cta h2 {
+    margin-block: 16px 18px;
+    max-width: 20ch;
+  }
+
+  .insights-cta p {
+    color: rgba(244, 240, 231, 0.68);
+    max-width: 56ch;
+    font-size: 0.94rem;
+    line-height: 1.7;
+  }
+
+  @media (max-width: 900px) {
+    .insights-featured {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 760px) {
+    .insights-cta {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

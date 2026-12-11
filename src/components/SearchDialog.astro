@@ -1,0 +1,83 @@
+---
+import { getCollection } from 'astro:content';
+import Icon from './Icon.astro';
+
+const [people, expertise, insights, events] = await Promise.all([
+  getCollection('people'),
+  getCollection('expertise'),
+  getCollection('insights'),
+  getCollection('events'),
+]);
+
+function plain(md = '') {
+  return md
+    .replace(/---[\s\S]*?---/, '')
+    .replace(/!\[[^\]]*\]\([^)]*\)/g, ' ')
+    .replace(/\[([^\]]+)\]\([^)]*\)/g, '$1')
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/[#>*_`|-]/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim()
+    .slice(0, 2600);
+}
+
+const index = [
+  ...people.map((p) => ({
+    type: 'People',
+    title: p.data.name,
+    description: p.data.role,
+    href: `/people/${p.id}`,
+    keywords: [p.data.role, ...p.data.focus, ...plain(p.body)].join(' '),
+  })),
+  ...expertise.map((e) => ({
+    type: 'Expertise',
+    title: e.data.shortTitle,
+    description: e.data.summary,
+    href: `/expertise/${e.id}`,
+    keywords: [e.data.title, e.data.category, e.data.summary, ...(e.data.clients ?? []), plain(e.body)].join(' '),
+  })),
+  ...insights.map((i) => ({
+    type: 'Insight',
+    title: i.data.title,
+    description: i.data.description,
+    href: `/insights/${i.id}`,
+    keywords: [i.data.category, i.data.description, plain(i.body)].join(' '),
+  })),
+  ...events.map((ev) => ({
+    type: 'Event',
+    title: ev.data.title,
+    description: ev.data.summary,
+    href: `/events/${ev.id}`,
+    keywords: [ev.data.subtitle ?? '', ev.data.summary, plain(ev.body)].join(' '),
+  })),
+];
+
+const json = JSON.stringify(index).replace(/</g, '\\u003c');
+---
+
+<dialog class="search-dialog" id="site-search" aria-labelledby="search-title">
+  <div class="search-dialog__head">
+    <h2 id="search-title">Search Lex Mundus &amp; Cencla</h2>
+    <button class="dialog-close" type="button" data-search-close aria-label="Close search">
+      <Icon name="close" size={15} />
+    </button>
+  </div>
+  <form class="search-dialog__form" role="search" data-search-form>
+    <Icon name="search" size={20} stroke={1.4} />
+    <input
+      class="search-dialog__input"
+      type="search"
+      name="q"
+      placeholder="Search people, expertise, insights…"
+      autocomplete="off"
+      spellcheck="false"
+      aria-controls="search-results"
+      data-search-input
+    />
+    <span class="search-hint" style="padding:0">Esc</span>
+  </form>
+  <div class="search-dialog__results" id="search-results" data-search-results aria-live="polite">
+    <p class="search-empty">Start typing to search across the firm.</p>
+  </div>
+  <script type="application/json" id="search-index" set:html={json}></script>
+</dialog>

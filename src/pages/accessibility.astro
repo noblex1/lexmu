@@ -1,0 +1,49 @@
+---
+import LegalPage from '../components/LegalPage.astro';
+import { site } from '../data/site';
+---
+
+<LegalPage
+  title="Accessibility"
+  description="Accessibility statement for the Lex Mundus & Cencla website."
+  updated="10 December 2026"
+  breadcrumb="Accessibility"
+>
+  <p>
+    This website is intended to be usable by as many people as possible, including people who use
+    assistive technology, keyboard navigation or display adjustments.
+  </p>
+
+  <h2>What we have done</h2>
+  <ul>
+    <li>Semantic HTML landmarks, headings and lists.</li>
+    <li>A “skip to content” link and visible keyboard focus styles.</li>
+    <li>Navigation that works with a keyboard, including menus and the search dialog.</li>
+    <li>Text alternatives for meaningful images and empty alternatives for decorative ones.</li>
+    <li>Colour combinations chosen for readable contrast on paper and ink backgrounds.</li>
+    <li>Support for reduced-motion preferences, with animations disabled when requested.</li>
+    <li>Responsive layouts that reflow without horizontal scrolling at standard zoom levels.</li>
+    <li>Form labels, error messages and status announcements for the enquiry form.</li>
+  </ul>
+
+  <h2>Standards</h2>
+  <p>
+    We aim to meet the Web Content Accessibility Guidelines (WCAG) 2.2 at level AA. This is a
+    continuing effort, and some third-party content — such as linked PDFs — may not fully meet
+    the same standard.
+  </p>
+
+  <h2>Known limitations</h2>
+  <ul>
+    <li>The firm brochure is a PDF and may not be fully accessible to screen readers.</li>
+    <li>Some historical article images are low resolution and may lack descriptive text.</li>
+  </ul>
+
+  <h2>Feedback</h2>
+  <p>
+    If you encounter a barrier, please tell us the page and what happened. Write to
+    <a href={`mailto:${site.email}`}>{site.email}</a> or call
+    <a href={site.phones[0].href}>{site.phones[0].label}</a> and we will try to provide the
+    information in another format.
+  </p>
+</LegalPage>

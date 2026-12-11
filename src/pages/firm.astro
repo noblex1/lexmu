@@ -1,0 +1,471 @@
+---
+import { Image } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import Icon from '../components/Icon.astro';
+import { site, memberships, clientList, firmFacts } from '../data/site';
+import crest from '../assets/site/crest-white.png';
+import office from '../assets/site/office-entrance.jpg';
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'AboutPage',
+  name: 'Our Firm — Lex Mundus & Cencla',
+  url: `${site.url}/firm`,
+  about: { '@id': `${site.url}/#organization` },
+};
+---
+
+<BaseLayout
+  title="Our Firm"
+  description="Lex Mundus & Cencla is an international legal practice in Accra, Ghana, built around senior partners, practising consultants and subject-matter experts."
+  schema={schema}
+>
+  <section class="page-hero page-hero--image" aria-labelledby="page-title">
+    <div class="page-hero__media">
+      <Image
+        src={office}
+        alt=""
+        widths={[900, 1600]}
+        sizes="100vw"
+        loading="eager"
+        format="webp"
+        quality={70}
+      />
+    </div>
+    <div class="container">
+      <Breadcrumbs items={[{ label: 'Our Firm' }]} />
+      <div class="page-hero__grid">
+        <div>
+          <span class="eyebrow">Our Firm</span>
+          <h1 id="page-title">Law international.</h1>
+          <p class="page-hero__summary">
+            A Ghanaian-rooted international practice of commercial lawyers, mediators,
+            arbitrators, notary publics and subject-matter experts — structured for work that
+            crosses jurisdictions.
+          </p>
+        </div>
+        <div class="page-hero__aside">
+          <div>
+            <div class="label">Head office</div>
+            <div class="value">Haatso-Mabey, Accra</div>
+          </div>
+          <div>
+            <div class="label">Practice</div>
+            <div class="value">Ghana · Africa · International</div>
+          </div>
+          <div>
+            <div class="label">Memberships</div>
+            <div class="value">Four international ADR bodies</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Who we are -->
+  <section class="section" aria-labelledby="who-title">
+    <div class="container">
+      <div class="firm-intro">
+        <div data-reveal>
+          <span class="eyebrow">Who we are</span>
+          <h2 id="who-title" class="intro-grid__statement" style="margin-top:18px">
+            Senior partners, supported by practising consultants and counsellors.
+          </h2>
+        </div>
+        <div class="firm-intro__body" data-reveal>
+          <p class="lead">
+            We have structured our firm to comprise senior partners who are well supported by
+            practising consultants and counsellors with wide expertise in a range of sectors and
+            industries.
+          </p>
+          <p>
+            Our partners have consulted for a number of organisations, including the World Bank.
+            Our lawyers have studied at leading institutions of learning, where many of them have
+            picked up first-prize awards.
+          </p>
+          <p>
+            The result is a practice that combines legal analysis with sector knowledge — in
+            security, medicine, diplomacy, technology, trade and family law. We describe that
+            combination simply: <strong>we are law international.</strong>
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- How we practice -->
+  <section class="section section--paper-soft" aria-labelledby="practice-title">
+    <div class="container">
+      <div class="section-head">
+        <div data-reveal>
+          <span class="eyebrow">How we practise</span>
+          <h2 id="practice-title">One firm, several disciplines.</h2>
+        </div>
+        <div class="section-head__aside" data-reveal>
+          <p>
+            The firm is deliberately built across law, security and policy — not a single
+            practice line.
+          </p>
+        </div>
+      </div>
+
+      <div class="practice-grid" data-reveal-group>
+        <article class="practice-card" data-reveal>
+          <span class="practice-card__num">01</span>
+          <h3>Law and security under one roof</h3>
+          <p>
+            Attorneys at law and security consultants work together on national security, cyber
+            security and international matters — a combination the firm presents as central to its
+            identity.
+          </p>
+        </article>
+        <article class="practice-card" data-reveal>
+          <span class="practice-card__num">02</span>
+          <h3>Lawyers who teach</h3>
+          <p>
+            Our lawyers teach postgraduate courses and serve on university faculties while
+            maintaining an active programme of legal research and publication.
+          </p>
+        </article>
+        <article class="practice-card" data-reveal>
+          <span class="practice-card__num">03</span>
+          <h3>Commercial recovery, self-financed</h3>
+          <p>
+            We self-finance all commercial recovery cases 100%, operating on a commission basis
+            so that clients can continue their core business without interruption.
+          </p>
+        </article>
+        <article class="practice-card" data-reveal>
+          <span class="practice-card__num">04</span>
+          <h3>International dispute resolution</h3>
+          <p>
+            We act in litigation, mediation, arbitration and online dispute resolution — and as
+            third-party neutrals in court-annexed and private proceedings.
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Statement -->
+  <section class="statement-band" aria-label="Firm statement">
+    <div class="container">
+      <div class="statement-band__inner" data-reveal>
+        <Image src={crest} alt="" class="statement-band__crest" widths={[120, 240]} sizes="120px" loading="lazy" />
+        <blockquote class="statement-band__quote">
+          “We are a firm of international commercial lawyers, mediators, arbitrators, notary
+          publics and subject-matter experts.”
+        </blockquote>
+        <span class="statement-band__source">Lex Mundus &amp; Cencla</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- International -->
+  <section class="section" aria-labelledby="ties-title">
+    <div class="container">
+      <div class="section-head">
+        <div data-reveal>
+          <span class="eyebrow">Institutional ties</span>
+          <h2 id="ties-title">Memberships and affiliations.</h2>
+        </div>
+        <div class="section-head__aside" data-reveal>
+          <p>Institutions of which the firm is a member, as published by the firm.</p>
+        </div>
+      </div>
+
+      <ul class="ties-list" data-reveal-group>
+        {memberships.map((m, i) => (
+          <li data-reveal>
+            <span class="ties-list__num">{String(i + 1).padStart(2, '0')}</span>
+            <span class="ties-list__abbr">{m.short}</span>
+            <span class="ties-list__name">{m.name}</span>
+            <span class="ties-list__place">{m.place}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- Clients -->
+  <section class="section section--paper-soft" aria-labelledby="clients-title">
+    <div class="container">
+      <div class="section-head">
+        <div data-reveal>
+          <span class="eyebrow">Clients</span>
+          <h2 id="clients-title">Organisations we have acted for.</h2>
+        </div>
+        <div class="section-head__aside" data-reveal>
+          <p>
+            As published by the firm for its property, natural resources and construction
+            practice. Client names are reproduced as published.
+          </p>
+        </div>
+      </div>
+      <ul class="client-columns" data-reveal>
+        {clientList.map((client) => <li>{client}</li>)}
+      </ul>
+    </div>
+  </section>
+
+  <!-- Facts -->
+  <section class="section--tight" aria-label="Firm at a glance">
+    <div class="container">
+      <div class="firm-facts" data-reveal>
+        {firmFacts.map((fact) => (
+          <div class="firm-fact">
+            <span class="firm-fact__value">{fact.value}</span>
+            <span class="firm-fact__label">{fact.label}</span>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="section closing" aria-labelledby="cta-title">
+    <div class="container closing__grid">
+      <div data-reveal>
+        <span class="eyebrow">Work with us</span>
+        <h2 id="cta-title">Speak with the <em>firm.</em></h2>
+      </div>
+      <div class="closing__aside" data-reveal>
+        <p>
+          For a transaction, a dispute or an international matter, contact the firm directly.
+          Enquiries are treated in confidence.
+        </p>
+        <a class="btn btn--light" href="/contact">
+          Contact the firm <Icon name="arrow-right" size={13} class="arrow" />
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .firm-intro {
+    display: grid;
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+    gap: clamp(30px, 6vw, 100px);
+    align-items: start;
+  }
+
+  .firm-intro__body {
+    display: grid;
+    gap: 18px;
+    color: var(--muted);
+    max-width: 62ch;
+  }
+
+  .firm-intro__body .lead {
+    color: var(--ink);
+  }
+
+  .firm-intro__body strong {
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  .practice-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    border-top: 1px solid var(--line);
+  }
+
+  .practice-card {
+    padding: clamp(24px, 3vw, 40px) clamp(0px, 2vw, 30px) clamp(26px, 3vw, 40px) 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .practice-card:nth-child(odd) {
+    border-right: 1px solid var(--line);
+    padding-right: clamp(20px, 3vw, 50px);
+  }
+
+  .practice-card:nth-child(even) {
+    padding-left: clamp(20px, 3vw, 50px);
+  }
+
+  .practice-card__num {
+    font-family: var(--font-serif);
+    font-size: 0.85rem;
+    color: var(--clay);
+  }
+
+  .practice-card h3 {
+    margin-block: 14px 12px;
+  }
+
+  .practice-card p {
+    color: var(--muted);
+    font-size: 0.9rem;
+    line-height: 1.65;
+    max-width: 44ch;
+  }
+
+  .statement-band {
+    background: var(--ink);
+    color: var(--paper);
+    padding-block: clamp(60px, 8vw, 120px);
+  }
+
+  .statement-band__inner {
+    display: grid;
+    justify-items: center;
+    text-align: center;
+    gap: 26px;
+  }
+
+  .statement-band__crest {
+    width: 74px;
+    height: 74px;
+    opacity: 0.9;
+  }
+
+  .statement-band__quote {
+    font-family: var(--font-serif);
+    font-size: clamp(1.8rem, 4vw, 3.8rem);
+    line-height: 1.15;
+    letter-spacing: -0.025em;
+    max-width: 26ch;
+    text-wrap: balance;
+  }
+
+  .statement-band__source {
+    font-size: 9.5px;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--brass);
+  }
+
+  .ties-list {
+    list-style: none;
+    border-top: 1px solid var(--line);
+  }
+
+  .ties-list li {
+    display: grid;
+    grid-template-columns: 48px 80px minmax(0, 1fr) auto;
+    gap: clamp(12px, 2vw, 30px);
+    align-items: baseline;
+    padding: 20px 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .ties-list__num {
+    font-family: var(--font-serif);
+    font-size: 0.8rem;
+    color: var(--muted);
+  }
+
+  .ties-list__abbr {
+    font-family: var(--font-serif);
+    font-size: 1.25rem;
+    color: var(--clay);
+  }
+
+  .ties-list__name {
+    font-size: 0.95rem;
+  }
+
+  .ties-list__place {
+    font-size: 9px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-align: right;
+  }
+
+  .firm-facts {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .firm-fact {
+    padding: 26px 20px 26px 0;
+    border-right: 1px solid var(--line);
+    display: grid;
+    gap: 6px;
+  }
+
+  .firm-fact:last-child {
+    border-right: 0;
+  }
+
+  .firm-fact:not(:first-child) {
+    padding-left: clamp(16px, 2.4vw, 36px);
+  }
+
+  .firm-fact__value {
+    font-family: var(--font-serif);
+    font-size: clamp(1.7rem, 3vw, 2.8rem);
+    line-height: 1;
+  }
+
+  .firm-fact__label {
+    font-size: 9.5px;
+    font-weight: 550;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  @media (max-width: 900px) {
+    .firm-intro {
+      grid-template-columns: 1fr;
+      gap: 26px;
+    }
+
+    .ties-list li {
+      grid-template-columns: 34px 64px 1fr;
+    }
+
+    .ties-list__place {
+      display: none;
+    }
+  }
+
+  @media (max-width: 760px) {
+    .practice-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .practice-card:nth-child(odd) {
+      border-right: 0;
+      padding-right: 0;
+    }
+
+    .practice-card:nth-child(even) {
+      padding-left: 0;
+    }
+
+    .firm-facts {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .firm-fact:nth-child(2n) {
+      border-right: 0;
+    }
+
+    .firm-fact:nth-child(n + 3) {
+      border-top: 1px solid var(--line);
+    }
+
+    .firm-fact:not(:first-child) {
+      padding-left: 0;
+    }
+
+    .firm-fact:nth-child(even) {
+      padding-left: 18px;
+    }
+
+    .statement-band__crest {
+      width: 58px;
+      height: 58px;
+    }
+  }
+</style>

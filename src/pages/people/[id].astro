@@ -1,0 +1,265 @@
+---
+import { Image } from 'astro:assets';
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import Icon from '../../components/Icon.astro';
+import { site, formatDate } from '../../data/site';
+
+export async function getStaticPaths() {
+  const people = await getCollection('people');
+  return people.map((person) => ({ params: { id: person.id }, props: { person } }));
+}
+
+const { person } = Astro.props;
+const { Content } = await render(person);
+
+const allPeople = (await getCollection('people')).sort((a, b) => a.data.order - b.data.order);
+const index = allPeople.findIndex((p) => p.id === person.id);
+const prev = allPeople[index - 1];
+const next = allPeople[index + 1];
+
+const expertise = await getCollection('expertise');
+const relatedExpertise = expertise.filter((e) => person.data.relatedExpertise.includes(e.id));
+
+const insights = await getCollection('insights');
+const relatedInsights = insights
+  .filter((i) => person.data.relatedInsights.includes(i.id))
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: person.data.name,
+  jobTitle: person.data.role,
+  image: new URL(person.data.portrait.src, site.url).href,
+  worksFor: { '@id': `${site.url}/#organization` },
+  url: `${site.url}/people/${person.id}`,
+  knowsAbout: person.data.focus,
+  hasCredential: person.data.credentials,
+};
+---
+
+<BaseLayout
+  title={person.data.name}
+  description={`${person.data.name} — ${person.data.role} at Lex Mundus & Cencla, a legal practice in Accra, Ghana.`}
+  image={person.data.portrait.src}
+  type="profile"
+  schema={schema}
+>
+  <section class="profile-hero" aria-labelledby="profile-name">
+    <div class="container">
+      <Breadcrumbs items={[{ label: 'People', href: '/people' }, { label: person.data.name }]} />
+      <div class="profile-grid" style="margin-top:26px">
+        <div class="profile-portrait" data-reveal>
+          <Image
+            src={person.data.portrait}
+            alt={`Portrait of ${person.data.name}`}
+            widths={[420, 640, 900]}
+            sizes="(max-width: 760px) 90vw, 40vw"
+            loading="eager"
+            format="webp"
+            quality={80}
+          />
+        </div>
+        <div class="profile-info" data-reveal>
+          <span class="eyebrow">{person.data.group === 'lawyers' ? 'Lawyer' : 'Consultant'}</span>
+          <h1 id="profile-name">{person.data.name}</h1>
+          <p class="profile-role">{person.data.role}</p>
+
+          {person.data.credentials.length > 0 && (
+            <ul class="profile-credentials" aria-label="Credentials">
+              {person.data.credentials.map((c) => <li>{c}</li>)}
+            </ul>
+          )}
+
+          <div class="profile-body">
+            <Content />
+          </div>
+
+          {person.data.focus.length > 0 && (
+            <div class="profile-focus">
+              <h2>Focus</h2>
+              <ul>
+                {person.data.focus.map((f) => <li>{f}</li>)}
+              </ul>
+            </div>
+          )}
+
+          <div class="profile-contact">
+            <a class="btn" href={`mailto:${site.email}?subject=${encodeURIComponent(`Enquiry — ${person.data.name}`)}`}>
+              Contact via the firm <Icon name="arrow-right" size={13} class="arrow" />
+            </a>
+            <a class="link" href="/contact">Office details</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-label="Further information">
+    <div class="container">
+      <div class="profile-extra">
+        {relatedExpertise.length > 0 && (
+          <div class="profile-extra__block">
+            <h2>Areas of expertise</h2>
+            <ul class="profile-links">
+              {relatedExpertise.map((e) => (
+                <li>
+                  <a href={`/expertise/${e.id}`}>
+                    <span>{e.data.title}</span>
+                    <Icon name="arrow-up-right" size={13} />
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+
+        <div class="profile-extra__block">
+          <h2>Credentials</h2>
+          {person.data.credentials.length > 0 ? (
+            <ul class="profile-plain">
+              {person.data.credentials.map((c) => <li>{c}</li>)}
+            </ul>
+          ) : (
+            <p class="small muted">Credentials are available from the firm on request.</p>
+          )}
+        </div>
+
+        <div class="profile-extra__block">
+          <h2>Contact</h2>
+          <ul class="profile-plain">
+            <li><a class="text-link" href={`mailto:${site.email}`}>{site.email}</a></li>
+            {site.phones.map((p) => (
+              <li><a class="text-link" href={p.href}>{p.label}</a></li>
+            ))}
+            <li>{site.address.display}</li>
+          </ul>
+        </div>
+      </div>
+
+      {relatedInsights.length > 0 && (
+        <div class="profile-insights">
+          <div class="profile-insights__head">
+            <span class="eyebrow">Written by or featuring {person.data.name}</span>
+            <a class="link" href="/insights">All insights <Icon name="arrow-right" size={13} class="arrow" /></a>
+          </div>
+          <div class="insights-grid">
+            {relatedInsights.map((insight) => (
+              <a class="insight-card" href={`/insights/${insight.id}`}>
+                <div class="insight-card__meta">
+                  <span>{insight.data.category}</span>
+                  <span>{formatDate(insight.data.date)}</span>
+                </div>
+                <h3 class="insight-card__title">{insight.data.title}</h3>
+                <p class="insight-card__desc">{insight.data.description}</p>
+              </a>
+            ))}
+          </div>
+        </div>
+      )}
+
+      <nav class="profile-nav" aria-label="People navigation">
+        <div>
+          {prev && (
+            <a href={`/people/${prev.id}`}>
+              <span class="label">Previous</span>
+              <span class="name">{prev.data.name}</span>
+            </a>
+          )}
+        </div>
+        <div>
+          {next && (
+            <a href={`/people/${next.id}`}>
+              <span class="label">Next</span>
+              <span class="name">{next.data.name}</span>
+            </a>
+          )}
+        </div>
+      </nav>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .profile-extra {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr 1fr;
+    gap: clamp(26px, 4vw, 60px);
+    border-top: 1px solid var(--line);
+    padding-top: 26px;
+  }
+
+  .profile-extra__block h2 {
+    font-family: var(--font-sans);
+    font-size: 9.5px;
+    font-weight: 600;
+    letter-spacing: 0.17em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 14px;
+  }
+
+  .profile-links {
+    list-style: none;
+    display: grid;
+  }
+
+  .profile-links a {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--line);
+    font-family: var(--font-serif);
+    font-size: 1.05rem;
+    line-height: 1.25;
+    text-decoration: none;
+  }
+
+  .profile-links a:hover {
+    color: var(--clay);
+  }
+
+  .profile-plain {
+    list-style: none;
+    display: grid;
+    gap: 8px;
+    font-size: 0.86rem;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+
+  .profile-insights {
+    margin-top: clamp(44px, 6vw, 80px);
+  }
+
+  .profile-insights__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin-bottom: 26px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  @media (max-width: 900px) {
+    .profile-extra {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .profile-extra__block:first-child {
+      grid-column: 1 / -1;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .profile-extra {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

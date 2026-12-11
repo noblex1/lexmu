@@ -1,0 +1,273 @@
+---
+import { Image } from 'astro:assets';
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import Icon from '../../components/Icon.astro';
+import { site } from '../../data/site';
+
+const events = (await getCollection('events')).sort((a, b) => b.data.startDate.valueOf() - a.data.startDate.valueOf());
+const upcoming = events.filter((e) => e.data.status === 'Upcoming');
+const past = events.filter((e) => e.data.status === 'Past');
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  name: 'Events — Lex Mundus & Cencla',
+  url: `${site.url}/events`,
+  about: { '@id': `${site.url}/#organization` },
+};
+---
+
+<BaseLayout
+  title="Events"
+  description="Events, training programmes and institutional updates from Lex Mundus & Cencla."
+  schema={schema}
+>
+  <section class="page-hero page-hero--paper" aria-labelledby="page-title">
+    <div class="container">
+      <Breadcrumbs items={[{ label: 'Events' }]} />
+      <div class="page-hero__grid">
+        <div>
+          <span class="eyebrow">Events &amp; Training</span>
+          <h1 id="page-title">Where the firm convenes.</h1>
+          <p class="page-hero__summary">
+            Training programmes, forums and community work — including the firm's partnership
+            with the Center for International Mediators and Arbitrators.
+          </p>
+        </div>
+        <div class="page-hero__aside">
+          <div>
+            <div class="label">Programme</div>
+            <div class="value">{upcoming.length > 0 ? `${upcoming.length} upcoming` : 'Past programme'}</div>
+          </div>
+          <div>
+            <div class="label">Format</div>
+            <div class="value">Virtual &amp; in-person</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="events-list">
+    <div class="container">
+      <div class="section-head">
+        <div data-reveal>
+          <span class="eyebrow">Programme</span>
+          <h2 id="events-list">Training and events.</h2>
+        </div>
+        <div class="section-head__aside" data-reveal>
+          <p>Events published by the firm. Programme details are reproduced from the firm's announcement.</p>
+        </div>
+      </div>
+
+      {events.length === 0 ? (
+        <p class="empty-state">No events are currently published.</p>
+      ) : (
+        <div class="event-list" data-reveal-group>
+          {events.map((event) => (
+            <article class="event-card" data-reveal>
+              <a class="event-card__media" href={`/events/${event.id}`} aria-hidden="true" tabindex="-1">
+                {event.data.image ? (
+                  <Image
+                    src={event.data.image}
+                    alt=""
+                    widths={[520, 780, 1100]}
+                    sizes="(max-width: 900px) 90vw, 42vw"
+                    loading="lazy"
+                    format="webp"
+                    quality={78}
+                  />
+                ) : (
+                  <div class="event-card__placeholder">Lex Mundus &amp; Cencla</div>
+                )}
+              </a>
+              <div class="event-card__body">
+                <div class="event-card__meta">
+                  <span class="status-pill">{event.data.status}</span>
+                  <span>{event.data.dateDisplay}</span>
+                  <span>·</span>
+                  <span>{event.data.format}</span>
+                </div>
+                <h3>
+                  <a href={`/events/${event.id}`}>{event.data.title}</a>
+                </h3>
+                <p>{event.data.summary}</p>
+                <dl class="event-card__facts">
+                  {event.data.partner && (
+                    <>
+                      <div><dt>Partner</dt><dd>{event.data.partner}</dd></div>
+                    </>
+                  )}
+                  {event.data.fee && (
+                    <div><dt>Fee</dt><dd>{event.data.fee}</dd></div>
+                  )}
+                </dl>
+                <a class="link" href={`/events/${event.id}`}>
+                  Event details <Icon name="arrow-right" size={13} class="arrow" />
+                </a>
+              </div>
+            </article>
+          ))}
+        </div>
+      )}
+
+      {past.length > 0 && (
+        <p class="small muted" style="margin-top:32px">
+          Past programmes are archived here. For future training dates, contact the firm.
+        </p>
+      )}
+    </div>
+  </section>
+
+  <section class="section section--ink" aria-labelledby="training-title">
+    <div class="container events-cta">
+      <div data-reveal>
+        <span class="eyebrow">Training</span>
+        <h2 id="training-title">Bespoke corporate legal training.</h2>
+        <p>
+          The firm offers corporate legal seminars tailored to client requirements, alongside
+          postgraduate teaching and its continuing programme of legal research and publication.
+        </p>
+      </div>
+      <div data-reveal>
+        <a class="btn btn--light" href="/contact">
+          Discuss training <Icon name="arrow-right" size={13} class="arrow" />
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .event-list {
+    display: grid;
+    gap: clamp(38px, 5vw, 64px);
+    border-top: 1px solid var(--line);
+    padding-top: clamp(28px, 4vw, 44px);
+  }
+
+  .event-card {
+    display: grid;
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+    gap: clamp(24px, 4vw, 56px);
+    align-items: center;
+  }
+
+  .event-card__media {
+    display: block;
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    background: var(--paper-soft);
+    border: 1px solid var(--line);
+    padding: 8px;
+  }
+
+  .event-card__media img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    background: #fff;
+  }
+
+  .event-card__placeholder {
+    height: 100%;
+    display: grid;
+    place-items: center;
+    font-family: var(--font-serif);
+    color: var(--muted);
+  }
+
+  .event-card__meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 16px;
+  }
+
+  .event-card h3 {
+    font-size: clamp(1.6rem, 2.7vw, 2.7rem);
+    line-height: 1.08;
+    max-width: 22ch;
+  }
+
+  .event-card h3 a {
+    text-decoration: none;
+  }
+
+  .event-card h3 a:hover {
+    color: var(--clay);
+  }
+
+  .event-card__body > p {
+    margin-block: 14px 20px;
+    color: var(--muted);
+    font-size: 0.9rem;
+    line-height: 1.65;
+    max-width: 52ch;
+  }
+
+  .event-card__facts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 26px;
+    margin-bottom: 22px;
+  }
+
+  .event-card__facts dt {
+    font-size: 8.5px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 3px;
+  }
+
+  .event-card__facts dd {
+    margin: 0;
+    font-family: var(--font-serif);
+    font-size: 1rem;
+  }
+
+  .events-cta {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) auto;
+    gap: clamp(24px, 4vw, 60px);
+    align-items: end;
+  }
+
+  .events-cta h2 {
+    margin-block: 16px 18px;
+    max-width: 20ch;
+  }
+
+  .events-cta p {
+    color: rgba(244, 240, 231, 0.68);
+    max-width: 56ch;
+    font-size: 0.94rem;
+    line-height: 1.7;
+  }
+
+  @media (max-width: 900px) {
+    .event-card {
+      grid-template-columns: 1fr;
+    }
+
+    .event-card__media {
+      max-width: 560px;
+    }
+  }
+
+  @media (max-width: 760px) {
+    .events-cta {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

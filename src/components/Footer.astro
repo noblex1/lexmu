@@ -1,0 +1,84 @@
+---
+import { Image } from 'astro:assets';
+import { site, expertiseGroups } from '../data/site';
+import Icon from './Icon.astro';
+import Crest from '../assets/site/crest-white.png';
+
+const year = new Date().getFullYear();
+const expertise = expertiseGroups.flatMap((g) => g.items).slice(0, 6);
+---
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <Image src={Crest} alt="" class="footer-brand__crest" widths={[54, 108]} sizes="54px" loading="lazy" />
+        <div>
+          <div class="footer-brand__name">Lex Mundus<br />&amp; Cencla</div>
+          <div class="footer-brand__tag" style="margin-top:10px">{site.tagline}</div>
+        </div>
+        <p class="footer-brand__desc">
+          An international legal practice in Accra, Ghana, advising governments, investors and
+          institutions across borders.
+        </p>
+        <a class="link" href={site.brochure} download style="color:var(--paper)">
+          Firm brochure <Icon name="download" size={13} class="arrow" />
+        </a>
+      </div>
+
+      <div class="footer-col">
+        <h3>Explore</h3>
+        <ul>
+          <li><a href="/firm">Our Firm</a></li>
+          <li><a href="/people">People</a></li>
+          <li><a href="/expertise">Expertise</a></li>
+          <li><a href="/insights">Insights</a></li>
+          <li><a href="/events">Events</a></li>
+          <li><a href="/contact">Contact</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h3>Expertise</h3>
+        <ul>
+          {expertise.map((item) => <li><a href={item.href}>{item.label}</a></li>)}
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h3>Contact</h3>
+        <div class="footer-contact">
+          <address style="font-style:normal">
+            {site.address.lines.map((l) => <div>{l}</div>)}
+          </address>
+          <div>
+            {site.phones.map((p, i) => (
+              <>
+                {i > 0 && <span style="opacity:.35"> · </span>}
+                <a href={p.href}>{p.label}</a>
+              </>
+            ))}
+          </div>
+          <a href={`mailto:${site.email}`}>{site.email}</a>
+        </div>
+        <div class="footer-hours" style="margin-top:18px">
+          {site.hours.map((h) => (
+            <div><span>{h.day}</span><span>{h.time}</span></div>
+          ))}
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-wordmark" aria-hidden="true">LEX MUNDUS</div>
+
+    <div class="footer-bottom">
+      <span>© {year} Lex Mundus &amp; Cencla PRUC. All rights reserved.</span>
+      <nav aria-label="Legal">
+        <a href="/privacy">Privacy</a>
+        <a href="/terms">Terms of use</a>
+        <a href="/accessibility">Accessibility</a>
+        <a href="/sitemap-index.xml">Sitemap</a>
+      </nav>
+    </div>
+  </div>
+</footer>

@@ -1,0 +1,72 @@
+---
+import LegalPage from '../components/LegalPage.astro';
+import { site } from '../data/site';
+---
+
+<LegalPage
+  title="Privacy notice"
+  description="How Lex Mundus & Cencla handles personal information submitted through this website."
+  updated="10 December 2026"
+  breadcrumb="Privacy"
+>
+  <p>
+    This notice explains how Lex Mundus &amp; Cencla handles personal information submitted
+    through this website. It describes the website as built; firm-wide data processing may be
+    governed by additional engagement terms provided when the firm is instructed.
+  </p>
+
+  <h2>Information you send us</h2>
+  <p>
+    The enquiry form on this website does not transmit data to a server. When you submit it, your
+    email application opens with the details you entered, addressed to
+    <a href={`mailto:${site.email}`}>{site.email}</a>. The information is sent only when you
+    choose to send that email.
+  </p>
+  <p>
+    We receive the information you include in your email — typically your name, email address,
+    telephone number, area of interest and message. Please do not send confidential documents or
+    sensitive personal information in a first enquiry.
+  </p>
+
+  <h2>How we use it</h2>
+  <ul>
+    <li>To respond to your enquiry and assess whether the firm can act.</li>
+    <li>To direct the matter to the appropriate partner or consultant.</li>
+    <li>To keep a record of correspondence for professional and regulatory purposes.</li>
+  </ul>
+
+  <h2>Cookies and analytics</h2>
+  <p>
+    This website does not set advertising cookies and does not include third-party analytics
+    scripts. Fonts are served from the website itself. If this changes, this notice will be
+    updated.
+  </p>
+
+  <h2>Sharing</h2>
+  <p>
+    We do not sell personal information. Information may be shared with professional advisers,
+    consultants or service providers where necessary to respond to a matter, or where required by
+    law or a regulator.
+  </p>
+
+  <h2>Retention</h2>
+  <p>
+    Correspondence is retained for as long as necessary for the enquiry or engagement, and for
+    the period required by applicable professional obligations.
+  </p>
+
+  <h2>Your rights</h2>
+  <p>
+    Subject to applicable law, you may ask for access to, correction of, or deletion of personal
+    information we hold about you. To make a request, write to
+    <a href={`mailto:${site.email}`}>{site.email}</a>.
+  </p>
+
+  <h2>Contact</h2>
+  <p>
+    Lex Mundus &amp; Cencla<br />
+    {site.address.display}<br />
+    <a href={`mailto:${site.email}`}>{site.email}</a><br />
+    <a href={site.phones[0].href}>{site.phones[0].label}</a>
+  </p>
+</LegalPage>

@@ -1,0 +1,329 @@
+---
+import { Image } from 'astro:assets';
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import Icon from '../../components/Icon.astro';
+import { site, formatDate } from '../../data/site';
+
+export async function getStaticPaths() {
+  const insights = await getCollection('insights');
+  return insights.map((entry) => ({ params: { id: entry.id }, props: { entry } }));
+}
+
+const { entry } = Astro.props;
+const { Content, headings } = await render(entry);
+
+const all = (await getCollection('insights')).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+const related = all.filter((i) => i.id !== entry.id && i.data.category === entry.data.category).slice(0, 3);
+const fallback = all.filter((i) => i.id !== entry.id).slice(0, 3);
+const relatedInsights = related.length >= 2 ? related : fallback;
+
+const words = entry.body?.replace(/<[^>]+>/g, ' ').split(/\s+/).filter(Boolean).length ?? 0;
+const minutes = Math.max(1, Math.round(words / 200));
+
+const toc = headings.filter((h) => h.depth === 2 || h.depth === 3);
+
+const shareUrl = `${site.url}/insights/${entry.id}`;
+const shareTitle = entry.data.title;
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: entry.data.title,
+  description: entry.data.description,
+  datePublished: entry.data.date.toISOString(),
+  dateModified: entry.data.date.toISOString(),
+  author: { '@type': 'Organization', name: entry.data.author },
+  publisher: { '@id': `${site.url}/#organization` },
+  mainEntityOfPage: shareUrl,
+  articleSection: entry.data.category,
+  image: entry.data.image ? new URL(entry.data.image.src, site.url).href : `${site.url}/og-default.jpg`,
+  inLanguage: 'en-GB',
+};
+
+const breadcrumb = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: `${site.url}/` },
+    { '@type': 'ListItem', position: 2, name: 'Insights', item: `${site.url}/insights` },
+    { '@type': 'ListItem', position: 3, name: entry.data.title, item: shareUrl },
+  ],
+};
+---
+
+<BaseLayout
+  title={entry.data.seoTitle ?? entry.data.title}
+  description={entry.data.seoDescription ?? entry.data.description}
+  image={entry.data.image?.src ?? '/og-default.jpg'}
+  type="article"
+  schema={[schema, breadcrumb]}
+>
+  <article>
+    <header class="article-hero">
+      <div class="container">
+        <Breadcrumbs items={[{ label: 'Insights', href: '/insights' }, { label: entry.data.category }]} />
+        <div class="article-hero__meta" style="margin-top:26px">
+          <span class="cat">{entry.data.category}</span>
+          <span aria-hidden="true">·</span>
+          <time datetime={entry.data.date.toISOString()}>{formatDate(entry.data.date)}</time>
+          <span aria-hidden="true">·</span>
+          <span>{minutes} min read</span>
+        </div>
+        <h1>{entry.data.title}</h1>
+        <p class="article-standfirst">{entry.data.description}</p>
+        <div class="article-hero__foot">
+          <span>By {entry.data.author}</span>
+          <div class="article-hero__share">
+            <a
+              href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(shareUrl)}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Share on LinkedIn"
+            >
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.13 1.45-2.13 2.94v5.67H9.36V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29ZM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12Zm1.78 13.02H3.56V9h3.56v11.45Z"/>
+              </svg>
+            </a>
+            <a
+              href={`https://twitter.com/intent/tweet?url=${encodeURIComponent(shareUrl)}&text=${encodeURIComponent(shareTitle)}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Share on X"
+            >
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M18.9 2H22l-7.4 8.5L23.3 22h-6.9l-5.4-7-6.2 7H1.7l7.9-9.1L1 2h7.1l4.9 6.4L18.9 2Zm-1.2 18h2L6.4 3.9H4.2L17.7 20Z"/>
+              </svg>
+            </a>
+            <a href={`mailto:?subject=${encodeURIComponent(shareTitle)}&body=${encodeURIComponent(shareUrl)}`} aria-label="Share by email">
+              <Icon name="mail" size={14} />
+            </a>
+            <button type="button" data-copy-link aria-label="Copy link" class="share-copy">
+              <Icon name="check" size={14} />
+            </button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    {entry.data.image && (
+      <div class="container">
+        <figure class="article-hero-image">
+          <Image
+            src={entry.data.image}
+            alt=""
+            widths={[720, 1080, 1600]}
+            sizes="(max-width: 1600px) 92vw, 1440px"
+            loading="eager"
+            format="webp"
+            quality={78}
+          />
+        </figure>
+      </div>
+    )}
+
+    <div class="container">
+      <div class="article-layout">
+        <div class="article-body">
+          <Content />
+
+          <div class="article-disclaimer">
+            This article is provided by Lex Mundus &amp; Cencla for general information only. It
+            is not legal advice and should not be relied upon as such. For advice on a specific
+            matter, please contact the firm.
+          </div>
+        </div>
+
+        <aside class="article-aside" aria-label="Article information">
+          {toc.length > 1 && (
+            <div class="article-aside__toc">
+              <h2>In this article</h2>
+              <ul>
+                {toc.map((h) => (
+                  <li class={`depth-${h.depth}`}>
+                    <a href={`#${h.slug}`}>{h.text}</a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+
+          <div class="article-aside__author">
+            <h2>Published by</h2>
+            <p>
+              <strong>{entry.data.author}</strong><br />
+              {entry.data.category} · {formatDate(entry.data.date)}
+            </p>
+            <a class="link" href="/people" style="margin-top:14px">Our people <Icon name="arrow-right" size={12} class="arrow" /></a>
+          </div>
+
+          <div class="article-aside__related">
+            <h2>Related</h2>
+            <ul>
+              {relatedInsights.map((insight) => (
+                <li>
+                  <a href={`/insights/${insight.id}`}>{insight.data.title}</a>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div class="article-aside__author" style="border-top:1px solid var(--line);padding-top:16px">
+            <h2>Enquiries</h2>
+            <p>
+              <a class="text-link" href={`mailto:${site.email}`}>{site.email}</a><br />
+              <a class="text-link" href={site.phones[0].href}>{site.phones[0].label}</a>
+            </p>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </article>
+
+  <section class="section section--paper-soft" aria-labelledby="more-title">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">Keep reading</span>
+          <h2 id="more-title">More insights.</h2>
+        </div>
+        <div class="section-head__aside">
+          <a class="link" href="/insights">All insights <Icon name="arrow-right" size={13} class="arrow" /></a>
+        </div>
+      </div>
+      <div class="insights-grid">
+        {all.slice(0, 3).map((insight) => (
+          <a class="insight-card" href={`/insights/${insight.id}`}>
+            <div class="insight-card__media">
+              {insight.data.image && (
+                <Image
+                  src={insight.data.image}
+                  alt=""
+                  widths={[400, 640]}
+                  sizes="(max-width: 760px) 90vw, 30vw"
+                  loading="lazy"
+                />
+              )}
+            </div>
+            <div class="insight-card__meta">
+              <span>{insight.data.category}</span>
+              <span>{formatDate(insight.data.date)}</span>
+            </div>
+            <h3 class="insight-card__title">{insight.data.title}</h3>
+            <p class="insight-card__desc">{insight.data.description}</p>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .article-hero-image {
+    margin: 0 0 clamp(30px, 4vw, 54px);
+    aspect-ratio: 16 / 8.5;
+    overflow: hidden;
+    background: var(--paper-deep);
+  }
+
+  .article-hero-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .share-copy {
+    border: 1px solid var(--line);
+    background: none;
+    border-radius: 50%;
+    width: 34px;
+    height: 34px;
+    display: grid;
+    place-items: center;
+    color: inherit;
+  }
+
+  .share-copy:hover {
+    background: var(--ink);
+    color: var(--paper);
+    border-color: var(--ink);
+  }
+
+  .article-aside__toc {
+    border-top: 1px solid var(--line);
+    padding-top: 16px;
+  }
+
+  .article-aside__toc ul {
+    list-style: none;
+    display: grid;
+    gap: 7px;
+    font-size: 0.8rem;
+    line-height: 1.4;
+  }
+
+  .article-aside__toc a {
+    text-decoration: none;
+    color: var(--muted);
+  }
+
+  .article-aside__toc a:hover {
+    color: var(--clay);
+  }
+
+  .article-aside__toc .depth-3 {
+    padding-left: 12px;
+    font-size: 0.76rem;
+  }
+
+  .article-body :global(p > strong:only-child) {
+    display: block;
+    font-family: var(--font-serif);
+    font-size: clamp(1.3rem, 1.7vw, 1.7rem);
+    font-weight: 500;
+    line-height: 1.2;
+    letter-spacing: -0.015em;
+    margin-top: 2em;
+    color: var(--ink);
+  }
+
+  .article-body :global(table) {
+    width: 100%;
+    border-collapse: collapse;
+    margin-block: 1.6em;
+    font-size: 0.85rem;
+  }
+
+  .article-body :global(th),
+  .article-body :global(td) {
+    border-bottom: 1px solid var(--line);
+    padding: 10px 12px;
+    text-align: left;
+    vertical-align: top;
+  }
+
+  .article-body :global(th) {
+    font-weight: 600;
+    border-bottom-color: var(--line-strong);
+  }
+
+  .article-body :global(pre) {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 20px;
+    overflow-x: auto;
+    font-size: 0.8rem;
+    line-height: 1.6;
+  }
+
+  .article-body :global(code) {
+    font-size: 0.9em;
+  }
+
+  .article-body :global(hr) {
+    border: 0;
+    border-top: 1px solid var(--line);
+    margin-block: 2.2em;
+  }
+</style>

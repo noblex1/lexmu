@@ -1,0 +1,21 @@
+{
+  "name": "Lex Mundus & Cencla",
+  "short_name": "LexMu",
+  "description": "Attorneys at Law and Security Consultants — Accra, Ghana.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f4f0e7",
+  "theme_color": "#101612",
+  "icons": [
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    }
+  ]
+}

@@ -1,0 +1,261 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import Icon from '../../components/Icon.astro';
+import { site } from '../../data/site';
+
+const expertise = (await getCollection('expertise')).sort((a, b) => a.data.order - b.data.order);
+
+const categories = ['Trade & Security', 'Disputes & Risk', 'Business & Property', 'People & Society'];
+const grouped = categories.map((category) => ({
+  category,
+  items: expertise.filter((e) => e.data.category === category),
+}));
+
+const descriptions: Record<string, string> = {
+  'Trade & Security': 'Cross-border commerce, cyber security, maritime law and international policy.',
+  'Disputes & Risk': 'Litigation, arbitration, recovery and financial crime.',
+  'Business & Property': 'Corporate transactions, employment, property and natural resources.',
+  'People & Society': 'Family, medical law, education and professional training.',
+};
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  name: 'Expertise — Lex Mundus & Cencla',
+  url: `${site.url}/expertise`,
+  about: { '@id': `${site.url}/#organization` },
+};
+---
+
+<BaseLayout
+  title="Expertise"
+  description="Areas of practice: international trade and security, litigation and arbitration, corporate and property, surrogacy and family, debt recovery and training."
+  schema={schema}
+>
+  <section class="expertise-hero" aria-labelledby="page-title">
+    <span class="expertise-hero__num" aria-hidden="true">08</span>
+    <div class="container">
+      <Breadcrumbs items={[{ label: 'Expertise' }]} />
+      <div class="expertise-hero__grid">
+        <div>
+          <span class="eyebrow">Our Expertise</span>
+          <h1 id="page-title">Legal depth, across borders.</h1>
+        </div>
+        <div class="expertise-hero__aside">
+          <span>Eight areas of practice</span>
+          <p>
+            Grouped across trade and security, disputes and risk, business and property, and
+            people and society — each drawn from the firm's published practice.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-label="Practice areas">
+    <div class="container">
+      <div class="expertise-groups">
+        {grouped.map((group, gi) => (
+          <div class="expertise-group" data-reveal>
+            <div class="expertise-group__head">
+              <span class="expertise-group__num">{String(gi + 1).padStart(2, '0')}</span>
+              <h2>{group.category}</h2>
+              <p>{descriptions[group.category]}</p>
+            </div>
+            <div class="expertise-group__items">
+              {group.items.map((item) => (
+                <a class="expertise-item" href={`/expertise/${item.id}`}>
+                  <div class="expertise-item__body">
+                    <span class="expertise-item__kicker">{item.data.kicker}</span>
+                    <h3>{item.data.title}</h3>
+                    <p>{item.data.summary}</p>
+                  </div>
+                  <span class="expertise-item__arrow" aria-hidden="true">
+                    <Icon name="arrow-up-right" size={16} />
+                  </span>
+                </a>
+              ))}
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--ink" aria-labelledby="expertise-cta">
+    <div class="container expertise-cta">
+      <div data-reveal>
+        <span class="eyebrow">Enquiries</span>
+        <h2 id="expertise-cta">Not sure where your matter sits?</h2>
+        <p>
+          Describe the matter to the firm and we will direct it to the right partner or
+          consultant. Enquiries are treated in confidence.
+        </p>
+      </div>
+      <div data-reveal>
+        <a class="btn btn--light" href="/contact">
+          Contact the firm <Icon name="arrow-right" size={13} class="arrow" />
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .expertise-groups {
+    border-top: 1px solid var(--line);
+  }
+
+  .expertise-group {
+    display: grid;
+    grid-template-columns: minmax(0, 0.34fr) minmax(0, 0.66fr);
+    gap: clamp(26px, 5vw, 80px);
+    padding-block: clamp(34px, 5vw, 64px);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .expertise-group__head {
+    position: sticky;
+    top: 120px;
+    align-self: start;
+  }
+
+  .expertise-group__num {
+    font-family: var(--font-serif);
+    font-size: 0.85rem;
+    color: var(--clay);
+  }
+
+  .expertise-group__head h2 {
+    font-size: clamp(1.8rem, 2.8vw, 2.7rem);
+    margin-block: 10px 12px;
+    max-width: 12ch;
+  }
+
+  .expertise-group__head p {
+    color: var(--muted);
+    font-size: 0.88rem;
+    line-height: 1.6;
+    max-width: 32ch;
+  }
+
+  .expertise-group__items {
+    display: grid;
+    gap: 0;
+  }
+
+  .expertise-item {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 40px;
+    gap: 24px;
+    align-items: start;
+    padding: clamp(22px, 2.6vw, 34px) 0;
+    border-top: 1px solid var(--line);
+    text-decoration: none;
+    color: inherit;
+    transition: color 0.3s;
+  }
+
+  .expertise-item:first-child {
+    border-top: 0;
+    padding-top: 0;
+  }
+
+  .expertise-item__kicker {
+    display: block;
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 10px;
+  }
+
+  .expertise-item h3 {
+    font-size: clamp(1.35rem, 2.1vw, 2rem);
+    line-height: 1.1;
+    max-width: 26ch;
+    transition: color 0.25s;
+  }
+
+  .expertise-item p {
+    margin-top: 10px;
+    color: var(--muted);
+    font-size: 0.87rem;
+    line-height: 1.6;
+    max-width: 52ch;
+  }
+
+  .expertise-item__arrow {
+    width: 40px;
+    height: 40px;
+    border: 1px solid var(--line);
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    transition: background 0.3s, color 0.3s, border-color 0.3s, transform 0.4s var(--ease-out);
+  }
+
+  .expertise-item:hover h3 {
+    color: var(--clay);
+  }
+
+  .expertise-item:hover .expertise-item__arrow {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: var(--paper);
+    transform: rotate(-45deg);
+  }
+
+  .expertise-cta {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) auto;
+    gap: clamp(24px, 4vw, 60px);
+    align-items: end;
+  }
+
+  .expertise-cta h2 {
+    margin-block: 16px 18px;
+    max-width: 18ch;
+  }
+
+  .expertise-cta p {
+    color: rgba(244, 240, 231, 0.68);
+    max-width: 56ch;
+    font-size: 0.94rem;
+    line-height: 1.7;
+  }
+
+  @media (max-width: 900px) {
+    .expertise-group {
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+
+    .expertise-group__head {
+      position: static;
+    }
+
+    .expertise-group__head h2 {
+      max-width: none;
+    }
+  }
+
+  @media (max-width: 760px) {
+    .expertise-cta {
+      grid-template-columns: 1fr;
+    }
+
+    .expertise-item {
+      grid-template-columns: 1fr 34px;
+      gap: 14px;
+    }
+
+    .expertise-item__arrow {
+      width: 34px;
+      height: 34px;
+    }
+  }
+</style>
