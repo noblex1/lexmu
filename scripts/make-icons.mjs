@@ -40,7 +40,7 @@ fs.writeFileSync(
       description: 'Attorneys at Law and Security Consultants — Accra, Ghana.',
       start_url: '/',
       display: 'standalone',
-      background_color: '#f4f0e7',
+      background_color: '#ffffff',
       theme_color: '#101612',
       icons: [
         { src: '/icon-512.png', sizes: '512x512', type: 'image/png' },

@@ -6,9 +6,9 @@
   --ink: #101612;
   --ink-deep: #0a0f0c;
   --ink-soft: #1a231d;
-  --paper: #f4f0e7;
-  --paper-soft: #ebe5d8;
-  --paper-deep: #ddd5c4;
+  --paper: #ffffff;
+  --paper-soft: #f9f9f4;
+  --paper-deep: #f1f0e9;
   --clay: #a54b2a;
   --clay-light: #c06a45;
   --brass: #c3a16b;
@@ -17,7 +17,8 @@
   --line: rgba(16, 22, 18, 0.16);
   --line-strong: rgba(16, 22, 18, 0.3);
   --line-light: rgba(244, 240, 231, 0.18);
-  --font-serif: 'Newsreader Variable', 'Newsreader', Georgia, 'Times New Roman', serif;
+  --font-serif: 'Lora Variable', 'Lora', Georgia, 'Times New Roman', serif;
+  --font-reading: 'Newsreader Variable', 'Newsreader', Georgia, 'Times New Roman', serif;
   --font-sans: 'Inter Variable', Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   --gutter: clamp(20px, 5.4vw, 72px);
   --max: 1440px;
@@ -204,9 +205,9 @@ h1,
 h2,
 h3 {
   font-family: var(--font-serif);
-  font-weight: 350;
+  font-weight: 400;
   font-optical-sizing: auto;
-  letter-spacing: -0.025em;
+  letter-spacing: -0.02em;
   text-wrap: balance;
 }
 
@@ -272,9 +273,9 @@ p {
 .lead {
   font-family: var(--font-serif);
   font-size: clamp(1.35rem, 2.1vw, 2.1rem);
-  line-height: 1.32;
-  font-weight: 350;
-  letter-spacing: -0.015em;
+  line-height: 1.35;
+  font-weight: 400;
+  letter-spacing: -0.01em;
 }
 
 .serif {
@@ -558,9 +559,10 @@ p {
   border: 0;
   background: none;
   color: inherit;
+  font-family: var(--font-serif);
   font-size: clamp(14px, 1.05vw, 16px);
   font-weight: 400;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.005em;
   text-transform: none;
   text-decoration: none;
   white-space: nowrap;
@@ -966,11 +968,11 @@ p {
   align-items: center;
   justify-content: space-between;
   padding: 18px 0;
-  font-family: var(--font-sans);
+  font-family: var(--font-serif);
   font-size: clamp(1.25rem, 5vw, 1.55rem);
   font-weight: 400;
-  line-height: 1.1;
-  letter-spacing: -0.025em;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
   text-decoration: none;
 }
 
@@ -2362,6 +2364,10 @@ p {
   margin-bottom: 28px;
 }
 
+.prose {
+  font-family: var(--font-reading);
+}
+
 .prose > * + * {
   margin-top: 1.05em;
 }
@@ -2763,6 +2769,7 @@ p {
 
 .article-body {
   max-width: 72ch;
+  font-family: var(--font-reading);
 }
 
 .article-body > p:first-of-type::first-letter {

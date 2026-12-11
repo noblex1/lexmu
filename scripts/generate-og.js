@@ -35,7 +35,7 @@ async function generateOGImage() {
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      background: #f4f0e7;
+      background: #ffffff;
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
       position: relative;
       overflow: hidden;
@@ -57,7 +57,7 @@ async function generateOGImage() {
       width: 200px;
       height: 200px;
       margin: 0 auto 50px;
-      background: white;
+      background: #f9f9f4;
       border-radius: 28px;
       display: flex;
       align-items: center;

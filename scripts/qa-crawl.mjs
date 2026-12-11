@@ -1,7 +1,7 @@
 import { chromium } from 'playwright-core';
 import fs from 'node:fs';
 
-const base = 'http://localhost:4322';
+const base = process.env.QA_BASE ?? 'http://localhost:4322';
 const sitemap = fs.readFileSync('dist/sitemap-0.xml', 'utf8');
 const urls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
 
