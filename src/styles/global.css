@@ -437,7 +437,8 @@ p {
 /* ---------- Header ---------- */
 
 .site-header {
-  position: relative;
+  position: sticky;
+  top: 0;
   z-index: 100;
   color: var(--ink);
   background: #fff;
