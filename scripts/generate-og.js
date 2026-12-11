@@ -1,11 +1,21 @@
 import { chromium } from 'playwright-core';
 import { fileURLToPath } from 'url';
 import { dirname, join } from 'path';
+import { readFileSync } from 'fs';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
 
-const html = `
+async function generateOGImage() {
+  console.log('🎨 Generating Open Graph image...');
+  
+  // Read the crest logo and convert to base64
+  const crestPath = join(__dirname, '..', 'src', 'assets', 'site', 'crest-ink.png');
+  const crestBuffer = readFileSync(crestPath);
+  const crestBase64 = crestBuffer.toString('base64');
+  const crestDataUrl = `data:image/png;base64,${crestBase64}`;
+  
+  const html = `
 <!DOCTYPE html>
 <html>
 <head>
@@ -99,12 +109,7 @@ const html = `
   <div class="corner-accent"></div>
   <div class="content">
     <div class="logo-container">
-      <svg width="140" height="140" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <circle cx="100" cy="100" r="90" fill="#101612" opacity="0.08"/>
-        <path d="M100 40 L130 90 L100 70 L70 90 Z" fill="#a54b2a"/>
-        <rect x="85" y="90" width="30" height="70" fill="#101612"/>
-        <circle cx="100" cy="100" r="15" fill="#c3a16b"/>
-      </svg>
+      <img src="${crestDataUrl}" alt="Lex Mundus & Cencla">
     </div>
     <h1>Lex Mundus & Cencla</h1>
     <p>International Commercial Law Firm</p>
@@ -113,9 +118,6 @@ const html = `
 </body>
 </html>
 `;
-
-async function generateOGImage() {
-  console.log('🎨 Generating Open Graph image...');
   
   let browser;
   try {
@@ -134,7 +136,7 @@ async function generateOGImage() {
   });
 
   await page.setContent(html);
-  await page.waitForTimeout(500); // Wait for fonts to load
+  await page.waitForTimeout(1000); // Wait for fonts and image to load
 
   const outputPath = join(__dirname, '..', 'public', 'og-default.jpg');
   await page.screenshot({
