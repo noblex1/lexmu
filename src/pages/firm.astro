@@ -21,31 +21,18 @@ const schema = {
   description="Lex Mundus & Cencla is an international legal practice in Accra, Ghana, built around senior partners, practising consultants and subject-matter experts."
   schema={schema}
 >
-  <section class="page-hero page-hero--image" aria-labelledby="page-title">
-    <div class="page-hero__media">
-      <Image
-        src={office}
-        alt=""
-        widths={[900, 1600]}
-        sizes="100vw"
-        loading="eager"
-        format="webp"
-        quality={70}
-      />
-    </div>
-    <div class="container">
-      <Breadcrumbs items={[{ label: 'Our Firm' }]} />
-      <div class="page-hero__grid">
-        <div>
-          <span class="eyebrow">Our Firm</span>
-          <h1 id="page-title">Law international.</h1>
-          <p class="page-hero__summary">
-            A Ghanaian-rooted international practice of commercial lawyers, mediators,
-            arbitrators, notary publics and subject-matter experts — structured for work that
-            crosses jurisdictions.
-          </p>
-        </div>
-        <div class="page-hero__aside">
+  <section class="firm-hero" aria-labelledby="page-title">
+    <div class="firm-hero__grid">
+      <div class="firm-hero__copy">
+        <Breadcrumbs items={[{ label: 'Our Firm' }]} />
+        <span class="eyebrow">Our Firm</span>
+        <h1 id="page-title">Law international.</h1>
+        <p class="firm-hero__summary">
+          A Ghanaian-rooted international practice of commercial lawyers, mediators,
+          arbitrators, notary publics and subject-matter experts — structured for work that
+          crosses jurisdictions.
+        </p>
+        <div class="firm-hero__meta">
           <div>
             <div class="label">Head office</div>
             <div class="value">Haatso-Mabey, Accra</div>
@@ -59,6 +46,17 @@ const schema = {
             <div class="value">Four international ADR bodies</div>
           </div>
         </div>
+      </div>
+      <div class="firm-hero__media">
+        <Image
+          src={office}
+          alt="The entrance to Cencla House, the firm's office in Haatso-Mabey, Accra"
+          widths={[720, 1000, 1400]}
+          sizes="(max-width: 1024px) 100vw, 46vw"
+          loading="eager"
+          format="webp"
+          quality={74}
+        />
       </div>
     </div>
   </section>
