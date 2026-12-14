@@ -43,5 +43,62 @@ for (const [name, width, height] of [
   await page.close();
 }
 
+/* Auto-advance (3s), pause control, and slide order */
+{
+  const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
+  page.on('console', (msg) => msg.type() === 'error' && errors.push(`timing: ${msg.text()}`));
+  page.on('pageerror', (err) => errors.push(`timing: ${err.message}`));
+  await page.goto('http://localhost:4321/', { waitUntil: 'networkidle' });
+
+  const state = () =>
+    page.evaluate(() => {
+      const slides = [...document.querySelectorAll('.home-hero__slide')];
+      const active = document.querySelector('.home-hero__slide.is-active');
+      const pause = document.querySelector('[data-hero-pause]');
+      return {
+        index: slides.indexOf(active),
+        title: active?.querySelector('.home-hero__title')?.textContent,
+        paused: pause?.dataset.paused,
+        label: pause?.getAttribute('aria-label'),
+        pauseVisible: pause ? getComputedStyle(pause).display !== 'none' : false,
+      };
+    });
+
+  const first = await state();
+  console.log('auto: initial', JSON.stringify(first));
+  if (first.index !== 0 || first.title !== 'Structured for complexity.') {
+    errors.push(`first slide is not the new lead image: ${JSON.stringify(first)}`);
+  }
+
+  await page.waitForTimeout(3200);
+  const after3s = await state();
+  console.log('auto: after 3.2s', JSON.stringify(after3s));
+  if (after3s.index !== 1) errors.push('hero did not advance within 3.2s');
+
+  await page.click('[data-hero-pause]');
+  const pausedState = await state();
+  await page.waitForTimeout(3400);
+  const stillPaused = await state();
+  console.log('auto: paused', JSON.stringify(stillPaused));
+  if (pausedState.paused !== 'true' || pausedState.label !== 'Play slideshow') {
+    errors.push('pause button state/label incorrect');
+  }
+  if (stillPaused.index !== pausedState.index) errors.push('hero advanced while paused');
+
+  await page.click('[data-hero-pause]');
+  const resumed = await state();
+  await page.waitForTimeout(3200);
+  const afterResume = await state();
+  console.log('auto: resumed', JSON.stringify(afterResume));
+  if (resumed.paused !== 'false' || resumed.label !== 'Pause slideshow') {
+    errors.push('resume button state/label incorrect');
+  }
+  if (afterResume.index === stillPaused.index) errors.push('hero did not resume after unpause');
+
+  await page.screenshot({ path: 'qa/hero-autoplay.png' });
+  await page.close();
+}
+
 console.log('console errors:', errors.length ? errors : 'none');
 await browser.close();
+if (errors.length) process.exit(1);

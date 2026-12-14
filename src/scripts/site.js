@@ -10,10 +10,14 @@ function initHeroCarousel() {
 
   const slides = [...root.querySelectorAll('[data-hero-slide]')];
   const dots = [...root.querySelectorAll('[data-hero-dot]')];
+  const pauseBtn = root.querySelector('[data-hero-pause]');
   if (slides.length < 2) return;
+
+  const DELAY = 3000;
 
   let index = 0;
   let timer = 0;
+  let paused = reduceMotion;
 
   const show = (next) => {
     index = (next + slides.length) % slides.length;
@@ -33,9 +37,23 @@ function initHeroCarousel() {
     timer = 0;
   };
 
+  const paintPause = () => {
+    if (!pauseBtn) return;
+    pauseBtn.dataset.paused = String(paused);
+    pauseBtn.setAttribute('aria-label', paused ? 'Play slideshow' : 'Pause slideshow');
+  };
+
   const start = () => {
     stop();
-    if (!reduceMotion) timer = window.setInterval(() => show(index + 1), 7000);
+    if (paused) return;
+    timer = window.setInterval(() => show(index + 1), DELAY);
+  };
+
+  const setPaused = (value) => {
+    paused = value;
+    paintPause();
+    if (paused) stop();
+    else start();
   };
 
   dots.forEach((dot, i) => {
@@ -45,13 +63,14 @@ function initHeroCarousel() {
     });
   });
 
-  root.addEventListener('mouseenter', stop);
-  root.addEventListener('mouseleave', start);
+  pauseBtn?.addEventListener('click', () => setPaused(!paused));
+
   root.addEventListener('focusin', stop);
   root.addEventListener('focusout', (event) => {
     if (!root.contains(event.relatedTarget)) start();
   });
 
+  paintPause();
   show(0);
   start();
 }

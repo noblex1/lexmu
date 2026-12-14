@@ -43,18 +43,18 @@ const websiteSchema = {
 
 const heroSlides = [
   {
-    title: 'Law, without borders.',
-    cta: 'Explore our expertise',
-    href: '/expertise',
-    image: heroJusticeImage,
-    alt: 'A lawyer in an office seated with legal documents and a statue of Justice',
-  },
-  {
     title: 'Structured for complexity.',
     cta: 'About the firm',
     href: '/firm',
     image: heroWritingImage,
     alt: 'A focused lawyer writing notes while reviewing legal documents at a desk',
+  },
+  {
+    title: 'Law, without borders.',
+    cta: 'Explore our expertise',
+    href: '/expertise',
+    image: heroJusticeImage,
+    alt: 'A lawyer in an office seated with legal documents and a statue of Justice',
   },
   {
     title: 'Rooted in principle.',
@@ -110,6 +110,13 @@ const heroSlides = [
           aria-current={i === 0 ? 'true' : undefined}
         ></button>
       ))}
+      <button
+        class="home-hero__pause"
+        type="button"
+        data-hero-pause
+        aria-label="Pause slideshow"
+        data-paused="false"
+      ></button>
     </div>
   </section>
 
