@@ -4,31 +4,44 @@ const browser = await chromium.launch({
   executablePath: 'C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe',
   headless: true,
 });
-const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
-const errors = [];
-page.on('pageerror', (e) => errors.push(e.message));
-page.on('console', (m) => m.type() === 'error' && errors.push(m.text()));
-await page.goto('http://localhost:4321/', { waitUntil: 'networkidle' });
-await page.waitForTimeout(600);
 
-for (let i = 0; i < 3; i += 1) {
-  await page.locator('[data-hero-dot]').nth(i).click();
-  await page.waitForTimeout(1100);
-  const state = await page.evaluate(() => ({
-    current: [...document.querySelectorAll('[data-hero-dot]')].findIndex(
-      (d) => d.getAttribute('aria-current') === 'true'
-    ),
-    active: [...document.querySelectorAll('[data-hero-slide]')].findIndex((s) =>
-      s.classList.contains('is-active')
-    ),
-    visibleTitles: [...document.querySelectorAll('[data-hero-slide].is-active .home-hero__title')].map(
-      (el) => el.textContent.trim()
-    ),
-    focusableInactive: [...document.querySelectorAll('[data-hero-slide]:not(.is-active) a')].length,
-  }));
-  console.log(`slide ${i + 1}`, state);
-  await page.screenshot({ path: `qa/hero-slide-${i + 1}.png` });
+const errors = [];
+
+for (const [name, width, height] of [
+  ['hero-1920', 1920, 900],
+  ['hero-1440', 1440, 900],
+  ['hero-390', 390, 800],
+]) {
+  const page = await browser.newPage({ viewport: { width, height } });
+  page.on('console', (msg) => msg.type() === 'error' && errors.push(`${name}: ${msg.text()}`));
+  page.on('pageerror', (err) => errors.push(`${name}: ${err.message}`));
+  await page.goto('http://localhost:4321/', { waitUntil: 'networkidle' });
+
+  const dots = page.locator('[data-hero-dot]');
+  const count = await dots.count();
+
+  for (let i = 0; i < count; i++) {
+    await dots.nth(i).click();
+    await page.waitForTimeout(700);
+    const data = await page.evaluate(() => {
+      const active = document.querySelector('.home-hero__slide.is-active');
+      const img = active?.querySelector('img');
+      const cs = img ? getComputedStyle(img) : null;
+      return {
+        title: active?.querySelector('.home-hero__title')?.textContent,
+        alt: img?.alt,
+        src: img?.currentSrc?.split('/').pop(),
+        complete: img?.complete && img?.naturalWidth > 0,
+        objectFit: cs?.objectFit,
+        position: cs?.objectPosition,
+        ariaHidden: active?.getAttribute('aria-hidden'),
+      };
+    });
+    console.log(name, 'slide', i + 1, JSON.stringify(data));
+    await page.screenshot({ path: `qa/${name}-slide${i + 1}.png` });
+  }
+  await page.close();
 }
 
-console.log('errors', errors);
+console.log('console errors:', errors.length ? errors : 'none');
 await browser.close();

@@ -4,9 +4,10 @@ import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Icon from '../components/Icon.astro';
 import { site, memberships, testimonials, firmFacts, formatDate } from '../data/site';
-import heroImage from '../assets/site/cencla-house.jpg';
+import heroJusticeImage from '../assets/site/hero-lawyer-justice-statue.jpg';
+import heroWritingImage from '../assets/site/hero-lawyer-writing-notes.jpg';
+import heroFigurineImage from '../assets/site/hero-figurine-shelf.jpg';
 import affiliationImage from '../assets/site/office-entrance.jpg';
-import communityImage from '../assets/insights/pvv-fair.jpg';
 
 const [people, insights, events, expertise] = await Promise.all([
   getCollection('people'),
@@ -45,22 +46,22 @@ const heroSlides = [
     title: 'Law, without borders.',
     cta: 'Explore our expertise',
     href: '/expertise',
-    image: heroImage,
-    alt: 'The Cencla House offices of Lex Mundus & Cencla in Accra',
+    image: heroJusticeImage,
+    alt: 'A lawyer in an office seated with legal documents and a statue of Justice',
   },
   {
     title: 'Structured for complexity.',
     cta: 'About the firm',
     href: '/firm',
-    image: affiliationImage,
-    alt: "The entrance to Cencla House, the firm's Accra offices",
+    image: heroWritingImage,
+    alt: 'A focused lawyer writing notes while reviewing legal documents at a desk',
   },
   {
-    title: 'A practice rooted in community.',
-    cta: 'Our pro bono work',
-    href: '/insights/lex-mundus-cencla-engages-community-at-pvv-mini-fair',
-    image: communityImage,
-    alt: 'The PVV Mini-Fair in Accra, where the firm ran a pro bono legal clinic',
+    title: 'Rooted in principle.',
+    cta: 'Meet our people',
+    href: '/people',
+    image: heroFigurineImage,
+    alt: 'A white ceramic angel figurine on a wooden shelf against a dark background',
   },
 ];
 ---
