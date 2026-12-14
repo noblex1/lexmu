@@ -4,7 +4,6 @@ import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Icon from '../components/Icon.astro';
 import { site, memberships, testimonials, firmFacts, formatDate } from '../data/site';
-import heroJusticeImage from '../assets/site/hero-lawyer-justice-statue.jpg';
 import heroWritingImage from '../assets/site/hero-lawyer-writing-notes.jpg';
 import heroFigurineImage from '../assets/site/hero-figurine-shelf.jpg';
 import affiliationImage from '../assets/site/office-entrance.jpg';
@@ -48,13 +47,6 @@ const heroSlides = [
     href: '/firm',
     image: heroWritingImage,
     alt: 'A focused lawyer writing notes while reviewing legal documents at a desk',
-  },
-  {
-    title: 'Law, without borders.',
-    cta: 'Explore our expertise',
-    href: '/expertise',
-    image: heroJusticeImage,
-    alt: 'A lawyer in an office seated with legal documents and a statue of Justice',
   },
   {
     title: 'Rooted in principle.',
