@@ -1,11 +1,14 @@
 ---
 import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
 import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Icon from '../components/Icon.astro';
 import { site, memberships, testimonials, firmFacts, formatDate } from '../data/site';
-import heroWritingImage from '../assets/site/hero-lawyer-writing-notes.jpg';
-import heroFigurineImage from '../assets/site/hero-figurine-shelf.jpg';
+import heroGatehouseImage from '../assets/site/hero-gatehouse.jpg';
+import heroAntarcticImage from '../assets/site/hero-antarctic-peaks.jpg';
+import heroIceImage from '../assets/site/hero-ice-floes.jpg';
+import heroDesertImage from '../assets/site/hero-desert-dunes.jpg';
 import affiliationImage from '../assets/site/office-entrance.jpg';
 
 const [people, insights, events, expertise] = await Promise.all([
@@ -40,20 +43,49 @@ const websiteSchema = {
   },
 };
 
-const heroSlides = [
+type HeroSlide = {
+  title: string;
+  cta: string;
+  href: string;
+  image: ImageMetadata;
+  alt: string;
+  focus?: string;
+  focusSm?: string;
+};
+
+const heroSlides: HeroSlide[] = [
   {
     title: 'Structured for complexity.',
     cta: 'About the firm',
     href: '/firm',
-    image: heroWritingImage,
-    alt: 'A focused lawyer writing notes while reviewing legal documents at a desk',
+    image: heroGatehouseImage,
+    alt: 'Honey-stone collegiate gatehouse with twin turrets, a carved statue and heraldic crest beneath a blue sky',
+    focus: '50% 0%',
+    focusSm: '0% 50%',
   },
   {
-    title: 'Rooted in principle.',
+    title: 'Counsel across horizons.',
+    cta: 'Explore our expertise',
+    href: '/expertise',
+    image: heroAntarcticImage,
+    alt: 'Snow-covered mountain peaks rising from icy water',
+    focus: '50% 100%',
+  },
+  {
+    title: 'Clarity under pressure.',
+    cta: 'Read our insights',
+    href: '/insights',
+    image: heroIceImage,
+    alt: 'Fragments of white sea ice floating on dark water',
+    focus: '50% 100%',
+    focusSm: '0% 50%',
+  },
+  {
+    title: 'Depth that endures.',
     cta: 'Meet our people',
     href: '/people',
-    image: heroFigurineImage,
-    alt: 'A white ceramic angel figurine on a wooden shelf against a dark background',
+    image: heroDesertImage,
+    alt: 'Rippled red sand dunes beneath a clear blue sky',
   },
 ];
 ---
@@ -68,6 +100,11 @@ const heroSlides = [
           class:list={['home-hero__slide', { 'is-active': i === 0 }]}
           data-hero-slide
           aria-hidden={i === 0 ? 'false' : 'true'}
+          style={
+            slide.focus
+              ? `--hero-focus:${slide.focus};--hero-focus-sm:${slide.focusSm ?? slide.focus}`
+              : undefined
+          }
         >
           <div class="home-hero__media">
             <Image
