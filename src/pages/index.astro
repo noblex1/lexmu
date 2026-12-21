@@ -32,7 +32,7 @@ import industriesEnergyImage from '../assets/site/industries-energy-extractive.j
 import industriesTechnologyImage from '../assets/site/industries-technology-telecom.jpg';
 import industriesConstructionImage from '../assets/site/industries-construction-infrastructure.jpg';
 import industriesDefenceImage from '../assets/site/industries-defence-national-security.jpg';
-import affiliationImage from '../assets/site/office-entrance.jpg';
+import affiliationImage from '../assets/site/international-night-building.jpg';
 
 const [people, insights, events, expertise] = await Promise.all([
   getCollection('people'),
@@ -738,12 +738,12 @@ const heroSlides: HeroSlide[] = [
       <div class="affiliation-media" data-reveal>
         <Image
           src={affiliationImage}
-          alt="The entrance to Cencla House, the firm's Accra offices"
+          alt="Contemporary glass building illuminated at night beneath a starry sky"
           widths={[560, 900]}
           sizes="(max-width: 1024px) 90vw, 40vw"
           loading="lazy"
         />
-        <div class="affiliation-media__caption">Cencla House · Haatso-Mabey, Accra</div>
+        <div class="affiliation-media__caption">Advising across borders from Accra</div>
       </div>
     </div>
   </section>
