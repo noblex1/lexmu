@@ -20,6 +20,10 @@ import heroCurvedBlockImage from '../assets/site/hero-curved-block.jpg';
 import heroFourTowersImage from '../assets/site/hero-four-towers.jpg';
 import practiceCorporateImage from '../assets/site/practice-corporate-commercial.jpg';
 import practiceCapitalImage from '../assets/site/practice-financial-capital-markets.jpg';
+import practiceLitigationImage from '../assets/site/practice-litigation-arbitration.jpg';
+import practicePropertyImage from '../assets/site/practice-property-construction.jpg';
+import practiceTradeImage from '../assets/site/practice-international-trade-cyber.jpg';
+import practiceCriminalImage from '../assets/site/practice-criminal-national-security.jpg';
 import affiliationImage from '../assets/site/office-entrance.jpg';
 
 const [people, insights, events, expertise] = await Promise.all([
@@ -351,6 +355,70 @@ const heroSlides: HeroSlide[] = [
           </div>
           <figcaption class="practice-areas__caption">
             Debt Recovery, Financial Crime &amp; Capital Markets
+          </figcaption>
+        </figure>
+
+        <figure class="practice-areas__item" data-reveal>
+          <div class="practice-areas__media">
+            <Image
+              src={practiceLitigationImage}
+              alt="Looking up at a gridded glass curtain wall glowing pale aqua"
+              widths={[640, 960, 1280]}
+              sizes="(max-width: 760px) 100vw, 640px"
+              format="webp"
+              quality={78}
+            />
+          </div>
+          <figcaption class="practice-areas__caption">
+            Litigation, Mediation &amp; Arbitration
+          </figcaption>
+        </figure>
+
+        <figure class="practice-areas__item" data-reveal>
+          <div class="practice-areas__media">
+            <Image
+              src={practicePropertyImage}
+              alt="Arched steel and glass atrium framing a bright skylight"
+              widths={[640, 960, 1280]}
+              sizes="(max-width: 760px) 100vw, 640px"
+              format="webp"
+              quality={78}
+            />
+          </div>
+          <figcaption class="practice-areas__caption">
+            Property, Natural Resources &amp; Construction Law
+          </figcaption>
+        </figure>
+
+        <figure class="practice-areas__item" data-reveal>
+          <div class="practice-areas__media">
+            <Image
+              src={practiceTradeImage}
+              alt="Monochrome view of a white perforated façade rising against a grey sky"
+              widths={[640, 960, 1280]}
+              sizes="(max-width: 760px) 100vw, 640px"
+              format="webp"
+              quality={78}
+            />
+          </div>
+          <figcaption class="practice-areas__caption">
+            International Trade, Cyber Security &amp; Maritime Law
+          </figcaption>
+        </figure>
+
+        <figure class="practice-areas__item" data-reveal>
+          <div class="practice-areas__media">
+            <Image
+              src={practiceCriminalImage}
+              alt="Reflected clouds in the glass of a towering office building"
+              widths={[640, 960, 1280]}
+              sizes="(max-width: 760px) 100vw, 640px"
+              format="webp"
+              quality={78}
+            />
+          </div>
+          <figcaption class="practice-areas__caption">
+            Criminal Law, National Security &amp; Counselling
           </figcaption>
         </figure>
       </div>
