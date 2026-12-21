@@ -4,6 +4,7 @@ import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import Icon from '../../components/Icon.astro';
+import PortraitPlaceholder from '../../components/PortraitPlaceholder.astro';
 import { site } from '../../data/site';
 
 const people = (await getCollection('people')).sort((a, b) => a.data.order - b.data.order);
@@ -88,13 +89,17 @@ const schema = {
             data-text={`${person.data.name} ${person.data.role} ${person.data.focus.join(' ')} ${person.data.credentials.join(' ')}`}
           >
             <div class="person-card__media">
-              <Image
-                src={person.data.portrait}
-                alt={`Portrait of ${person.data.name}`}
-                widths={[280, 420, 600]}
-                sizes="(max-width: 420px) 90vw, (max-width: 760px) 45vw, (max-width: 1180px) 30vw, 22vw"
-                loading="lazy"
-              />
+              {person.data.portrait ? (
+                <Image
+                  src={person.data.portrait}
+                  alt={`Portrait of ${person.data.name}`}
+                  widths={[280, 420, 600]}
+                  sizes="(max-width: 420px) 90vw, (max-width: 760px) 45vw, (max-width: 1180px) 30vw, 22vw"
+                  loading="lazy"
+                />
+              ) : (
+                <PortraitPlaceholder name={person.data.name} />
+              )}
             </div>
             <h2 class="person-card__name">{person.data.name}</h2>
             <p class="person-card__role">{person.data.role}</p>

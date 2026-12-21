@@ -4,6 +4,7 @@ import { getCollection, render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import Icon from '../../components/Icon.astro';
+import PortraitPlaceholder from '../../components/PortraitPlaceholder.astro';
 import { site, formatDate } from '../../data/site';
 
 export async function getStaticPaths() {
@@ -32,7 +33,9 @@ const schema = {
   '@type': 'Person',
   name: person.data.name,
   jobTitle: person.data.role,
-  image: new URL(person.data.portrait.src, site.url).href,
+  ...(person.data.portrait
+    ? { image: new URL(person.data.portrait.src, site.url).href }
+    : {}),
   worksFor: { '@id': `${site.url}/#organization` },
   url: `${site.url}/people/${person.id}`,
   knowsAbout: person.data.focus,
@@ -43,7 +46,7 @@ const schema = {
 <BaseLayout
   title={person.data.name}
   description={`${person.data.name} — ${person.data.role} at Lex Mundus & Cencla, a legal practice in Accra, Ghana.`}
-  image={person.data.portrait.src}
+  image={person.data.portrait?.src}
   type="profile"
   schema={schema}
 >
@@ -52,15 +55,19 @@ const schema = {
       <Breadcrumbs items={[{ label: 'People', href: '/people' }, { label: person.data.name }]} />
       <div class="profile-grid" style="margin-top:26px">
         <div class="profile-portrait" data-reveal>
-          <Image
-            src={person.data.portrait}
-            alt={`Portrait of ${person.data.name}`}
-            widths={[420, 640, 900]}
-            sizes="(max-width: 760px) 90vw, 40vw"
-            loading="eager"
-            format="webp"
-            quality={80}
-          />
+          {person.data.portrait ? (
+            <Image
+              src={person.data.portrait}
+              alt={`Portrait of ${person.data.name}`}
+              widths={[420, 640, 900]}
+              sizes="(max-width: 760px) 90vw, 40vw"
+              loading="eager"
+              format="webp"
+              quality={80}
+            />
+          ) : (
+            <PortraitPlaceholder name={person.data.name} />
+          )}
         </div>
         <div class="profile-info" data-reveal>
           <span class="eyebrow">{person.data.group === 'lawyers' ? 'Lawyer' : 'Consultant'}</span>

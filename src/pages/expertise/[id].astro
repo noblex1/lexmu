@@ -4,6 +4,7 @@ import { getCollection, render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import Icon from '../../components/Icon.astro';
+import PortraitPlaceholder from '../../components/PortraitPlaceholder.astro';
 import { site, formatDate, relatedInsightsByExpertise } from '../../data/site';
 
 export async function getStaticPaths() {
@@ -112,13 +113,17 @@ const schema = {
               <div class="sidebar-people">
                 {people.map((person) => (
                   <a class="sidebar-person" href={`/people/${person.id}`}>
-                    <Image
-                      src={person.data.portrait}
-                      alt={person.data.name}
-                      widths={[88, 160]}
-                      sizes="44px"
-                      loading="lazy"
-                    />
+                    {person.data.portrait ? (
+                      <Image
+                        src={person.data.portrait}
+                        alt={person.data.name}
+                        widths={[88, 160]}
+                        sizes="44px"
+                        loading="lazy"
+                      />
+                    ) : (
+                      <PortraitPlaceholder name={person.data.name} />
+                    )}
                     <span>
                       <span class="name">{person.data.name}</span>
                       <span class="role">{person.data.role}</span>

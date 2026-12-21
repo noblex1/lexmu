@@ -4,6 +4,7 @@ import type { ImageMetadata } from 'astro';
 import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Icon from '../components/Icon.astro';
+import PortraitPlaceholder from '../components/PortraitPlaceholder.astro';
 import { site, memberships, testimonials, firmFacts, formatDate } from '../data/site';
 import heroWindImage from '../assets/site/hero-wind-turbines.jpg';
 import heroGlassGridImage from '../assets/site/hero-glass-grid.jpg';
@@ -24,6 +25,12 @@ import practiceLitigationImage from '../assets/site/practice-litigation-arbitrat
 import practicePropertyImage from '../assets/site/practice-property-construction.jpg';
 import practiceTradeImage from '../assets/site/practice-international-trade-cyber.jpg';
 import practiceCriminalImage from '../assets/site/practice-criminal-national-security.jpg';
+import industriesHealthcareImage from '../assets/site/industries-healthcare-life-sciences.jpg';
+import industriesBankingImage from '../assets/site/industries-banking-financial-services.jpg';
+import industriesEnergyImage from '../assets/site/industries-energy-extractive.jpg';
+import industriesTechnologyImage from '../assets/site/industries-technology-telecom.jpg';
+import industriesConstructionImage from '../assets/site/industries-construction-infrastructure.jpg';
+import industriesDefenceImage from '../assets/site/industries-defence-national-security.jpg';
 import affiliationImage from '../assets/site/office-entrance.jpg';
 
 const [people, insights, events, expertise] = await Promise.all([
@@ -345,7 +352,7 @@ const heroSlides: HeroSlide[] = [
             />
           </div>
           <figcaption class="practice-areas__caption">
-            Corporate, Employment &amp; Commercial Agreements
+            Corporate &amp; Commercial Law
           </figcaption>
         </figure>
 
@@ -361,7 +368,7 @@ const heroSlides: HeroSlide[] = [
             />
           </div>
           <figcaption class="practice-areas__caption">
-            Debt Recovery, Financial Crime &amp; Capital Markets
+            Dispute Resolution, International Arbitration &amp; Mediation
           </figcaption>
         </figure>
 
@@ -377,7 +384,7 @@ const heroSlides: HeroSlide[] = [
             />
           </div>
           <figcaption class="practice-areas__caption">
-            Litigation, Mediation &amp; Arbitration
+            Banking, Finance &amp; Financial Crime
           </figcaption>
         </figure>
 
@@ -393,7 +400,7 @@ const heroSlides: HeroSlide[] = [
             />
           </div>
           <figcaption class="practice-areas__caption">
-            Property, Natural Resources &amp; Construction Law
+            Energy, Natural Resources &amp; Infrastructure
           </figcaption>
         </figure>
 
@@ -409,7 +416,7 @@ const heroSlides: HeroSlide[] = [
             />
           </div>
           <figcaption class="practice-areas__caption">
-            International Trade, Cyber Security &amp; Maritime Law
+            Technology, Artificial Intelligence, Cybersecurity &amp; Data Protection
           </figcaption>
         </figure>
 
@@ -425,7 +432,112 @@ const heroSlides: HeroSlide[] = [
             />
           </div>
           <figcaption class="practice-areas__caption">
-            Criminal Law, National Security &amp; Counselling
+            Public Law, National Security &amp; Regulatory Affairs
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ INDUSTRIES ============ -->
+  <section class="section practice-areas industries" aria-labelledby="industries-title">
+    <div class="container">
+      <h2 class="practice-areas__title" id="industries-title" data-reveal>Industries</h2>
+
+      <div class="practice-areas__grid" data-reveal-group>
+        <figure class="practice-areas__item" data-reveal>
+          <div class="practice-areas__media">
+            <Image
+              src={industriesHealthcareImage}
+              alt="Curved reflective steel façade in deep blue with repeating vertical ribs"
+              widths={[640, 960, 1280]}
+              sizes="(max-width: 760px) 100vw, 640px"
+              format="webp"
+              quality={78}
+            />
+          </div>
+          <figcaption class="practice-areas__caption">
+            Healthcare &amp; Life Sciences
+          </figcaption>
+        </figure>
+
+        <figure class="practice-areas__item" data-reveal>
+          <div class="practice-areas__media">
+            <Image
+              src={industriesBankingImage}
+              alt="Wave-like tiers of a monochrome façade against an overcast sky"
+              widths={[640, 960, 1280]}
+              sizes="(max-width: 760px) 100vw, 640px"
+              format="webp"
+              quality={78}
+            />
+          </div>
+          <figcaption class="practice-areas__caption">
+            Banking &amp; Financial Services
+          </figcaption>
+        </figure>
+
+        <figure class="practice-areas__item" data-reveal>
+          <div class="practice-areas__media">
+            <Image
+              src={industriesEnergyImage}
+              alt="Sweeping curved white tower against a clear blue sky"
+              widths={[640, 960, 1280]}
+              sizes="(max-width: 760px) 100vw, 640px"
+              format="webp"
+              quality={78}
+            />
+          </div>
+          <figcaption class="practice-areas__caption">
+            Energy &amp; Extractive Industries
+          </figcaption>
+        </figure>
+
+        <figure class="practice-areas__item" data-reveal>
+          <div class="practice-areas__media">
+            <Image
+              src={industriesTechnologyImage}
+              alt="Monochrome façade of repeating concrete fins and glass"
+              widths={[640, 960, 1280]}
+              sizes="(max-width: 760px) 100vw, 640px"
+              format="webp"
+              quality={78}
+            />
+          </div>
+          <figcaption class="practice-areas__caption">
+            Technology &amp; Telecommunications
+          </figcaption>
+        </figure>
+
+        <figure class="practice-areas__item" data-reveal>
+          <div class="practice-areas__media">
+            <Image
+              src={industriesConstructionImage}
+              alt="Curved glass office building in black and white beneath dramatic clouds"
+              widths={[640, 960, 1280]}
+              sizes="(max-width: 760px) 100vw, 640px"
+              format="webp"
+              quality={78}
+            />
+          </div>
+          <figcaption class="practice-areas__caption">
+            Construction &amp; Infrastructure
+          </figcaption>
+        </figure>
+
+        <figure class="practice-areas__item" data-reveal>
+          <div class="practice-areas__media">
+            <Image
+              src={industriesDefenceImage}
+              alt="Four glass towers framing a grey sky in black and white"
+              widths={[640, 960, 1280]}
+              sizes="(max-width: 760px) 100vw, 640px"
+              format="webp"
+              quality={78}
+            />
+          </div>
+          <figcaption class="practice-areas__caption">
+            Defence &amp; National Security
           </figcaption>
         </figure>
       </div>
@@ -542,13 +654,17 @@ const heroSlides: HeroSlide[] = [
         {featuredPeople.map((person) => (
           <a class="person-card" href={`/people/${person.id}`} data-reveal>
             <div class="person-card__media">
-              <Image
-                src={person.data.portrait}
-                alt={`Portrait of ${person.data.name}`}
-                widths={[280, 420]}
-                sizes="(max-width: 760px) 45vw, 22vw"
-                loading="lazy"
-              />
+              {person.data.portrait ? (
+                <Image
+                  src={person.data.portrait}
+                  alt={`Portrait of ${person.data.name}`}
+                  widths={[280, 420]}
+                  sizes="(max-width: 760px) 45vw, 22vw"
+                  loading="lazy"
+                />
+              ) : (
+                <PortraitPlaceholder name={person.data.name} />
+              )}
             </div>
             <h3 class="person-card__name">{person.data.name}</h3>
             <p class="person-card__role">{person.data.role}</p>

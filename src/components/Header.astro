@@ -3,6 +3,7 @@ import { Image } from 'astro:assets';
 import { getCollection } from 'astro:content';
 import { site, navigation, expertiseGroups } from '../data/site';
 import Icon from './Icon.astro';
+import PortraitPlaceholder from './PortraitPlaceholder.astro';
 import Crest from '../assets/site/crest-ink.png';
 
 const [people, insights] = await Promise.all([getCollection('people'), getCollection('insights')]);
@@ -136,7 +137,11 @@ const totalExpertise = expertiseGroups.reduce((n, g) => n + g.items.length, 0);
               {featuredPerson.data.name}
             </a>
             <div class="nav-panel__feature-image">
-              <Image src={featuredPerson.data.portrait} alt={featuredPerson.data.name} widths={[320]} sizes="220px" />
+              {featuredPerson.data.portrait ? (
+                <Image src={featuredPerson.data.portrait} alt={featuredPerson.data.name} widths={[320]} sizes="220px" />
+              ) : (
+                <PortraitPlaceholder name={featuredPerson.data.name} />
+              )}
             </div>
           </div>
           <a class="link" href="/contact">Contact the firm <Icon name="arrow-up-right" size={12} class="arrow" /></a>

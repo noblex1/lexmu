@@ -1,0 +1,15 @@
+---
+interface Props {
+  name: string;
+}
+
+const { name } = Astro.props;
+const initials = name
+  .split(/\s+/)
+  .filter((word) => !/^(Dr\.?|Prof\.?|Amb\.?|Mr\.?|Mrs\.?|Ms\.?)$/i.test(word))
+  .slice(0, 2)
+  .map((word) => word[0]?.toUpperCase() ?? '')
+  .join('');
+---
+
+<span class="portrait-placeholder" aria-hidden="true">{initials}</span>

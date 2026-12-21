@@ -29,7 +29,7 @@ const people = defineCollection({
       group: z.enum(['lawyers', 'consultants']),
       order: z.number().default(99),
       featured: z.boolean().default(false),
-      portrait: image(),
+      portrait: image().optional(),
       focus: z.array(z.string()).default([]),
       relatedInsights: z.array(z.string()).default([]),
       relatedExpertise: z.array(z.string()).default([]),

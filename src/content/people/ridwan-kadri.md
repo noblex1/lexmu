@@ -5,7 +5,6 @@ credentials: []
 group: "consultants"
 order: 14
 featured: false
-portrait: "../../assets/people/ridwan-kadri.jpg"
 focus: ["Legal technology", "Digital practice"]
 ---
 Ridwan Kadri is Lex Mundus & Cencla's IT and Technology Lead.
