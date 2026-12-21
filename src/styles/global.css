@@ -2077,7 +2077,8 @@ p {
 
 .affiliation-copy h2 em {
   color: var(--brass);
-  font-style: italic;
+  font-family: inherit;
+  font-style: normal;
 }
 
 .affiliation-copy > p {

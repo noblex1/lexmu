@@ -6,7 +6,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Icon from '../components/Icon.astro';
 import PortraitPlaceholder from '../components/PortraitPlaceholder.astro';
 import { site, memberships, testimonials, firmFacts, formatDate } from '../data/site';
-import heroWindImage from '../assets/site/hero-wind-turbines.jpg';
+import heroCurvedGlassImage from '../assets/site/hero-curved-glass.jpg';
 import heroGlassGridImage from '../assets/site/hero-glass-grid.jpg';
 import heroBlueFacadeImage from '../assets/site/hero-blue-facade.jpg';
 import heroGlassTowersImage from '../assets/site/hero-glass-towers.jpg';
@@ -19,7 +19,6 @@ import heroSkylineUpwardImage from '../assets/site/hero-skyline-upward.jpg';
 import heroCloudReflectionImage from '../assets/site/hero-cloud-reflection.jpg';
 import heroCurvedBlockImage from '../assets/site/hero-curved-block.jpg';
 import heroFourTowersImage from '../assets/site/hero-four-towers.jpg';
-import heroCimaImage from '../assets/site/hero-cima-building.jpg';
 import practiceCorporateImage from '../assets/site/practice-corporate-commercial.jpg';
 import practiceCapitalImage from '../assets/site/practice-financial-capital-markets.jpg';
 import practiceLitigationImage from '../assets/site/practice-litigation-arbitration.jpg';
@@ -91,12 +90,11 @@ type HeroSlide = {
 
 const heroSlides: HeroSlide[] = [
   {
-    title: 'Counsel across horizons.',
+    title: 'Clarity at every turn.',
     cta: 'Explore our expertise',
     href: '/expertise',
-    image: heroWindImage,
-    alt: 'Wind turbines rising above forested hills and hazy ridgelines beneath a soft evening sky',
-    tone: 'light',
+    image: heroCurvedGlassImage,
+    alt: 'Curved glass office façade reflecting clouds in black and white',
     toneSm: 'ink',
   },
   {
@@ -210,17 +208,6 @@ const heroSlides: HeroSlide[] = [
     alt: 'Four glass towers framing a grey sky in black and white',
     focus: '50% 100%',
     focusSm: '0% 50%',
-  },
-  {
-    title: 'A clear line of sight.',
-    cta: 'Get in touch',
-    href: '/contact',
-    image: heroCimaImage,
-    alt: 'Modern office building with tall geometric windows beneath a blue sky',
-    tone: 'ink',
-    toneSm: 'ink',
-    ui: 'ink',
-    uiSm: 'ink',
   },
 ];
 ---
@@ -718,7 +705,7 @@ const heroSlides: HeroSlide[] = [
     <div class="container affiliation-grid">
       <div class="affiliation-copy" data-reveal>
         <span class="eyebrow">International</span>
-        <h2 id="international-title">A practice with <em>global</em> institutional ties.</h2>
+        <h2 id="international-title">A practice with <em>global institutional ties</em>.</h2>
         <p>
           Our lawyers sit within international dispute-resolution institutions and professional
           networks. That reach informs how we advise on cross-border commerce, arbitration and
