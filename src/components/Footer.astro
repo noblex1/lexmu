@@ -2,7 +2,7 @@
 import { Image } from 'astro:assets';
 import { site, expertiseGroups } from '../data/site';
 import Icon from './Icon.astro';
-import Crest from '../assets/site/crest-white.png';
+import FooterBuilding from '../assets/site/footer-cima.jpg';
 
 const year = new Date().getFullYear();
 const expertise = expertiseGroups.flatMap((g) => g.items).slice(0, 6);
@@ -12,7 +12,14 @@ const expertise = expertiseGroups.flatMap((g) => g.items).slice(0, 6);
   <div class="container">
     <div class="footer-top">
       <div class="footer-brand">
-        <Image src={Crest} alt="" class="footer-brand__crest" widths={[54, 108]} sizes="54px" loading="lazy" />
+        <Image
+          src={FooterBuilding}
+          alt="Modern office building with tall geometric windows beneath a blue sky"
+          class="footer-brand__image"
+          widths={[240, 480]}
+          sizes="230px"
+          loading="lazy"
+        />
         <div>
           <div class="footer-brand__name">Lex Mundus<br />&amp; Cencla</div>
           <div class="footer-brand__tag" style="margin-top:10px">{site.tagline}</div>

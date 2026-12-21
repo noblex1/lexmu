@@ -2333,10 +2333,12 @@ p {
   gap: 18px;
 }
 
-.footer-brand__crest {
-  width: 54px;
-  height: 54px;
-  opacity: 0.9;
+.footer-brand__image {
+  display: block;
+  width: min(100%, 230px);
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
 }
 
 .footer-brand__name {
