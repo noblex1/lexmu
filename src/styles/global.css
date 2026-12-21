@@ -1038,6 +1038,15 @@ p {
 /* ---------- Home hero ---------- */
 
 .home-hero {
+  --hero-copy: #fff;
+  --hero-copy-shadow:
+    0 1px 2px rgba(6, 10, 8, 0.92),
+    0 2px 8px rgba(6, 10, 8, 0.8),
+    0 10px 36px rgba(6, 10, 8, 0.6);
+  --hero-ui: #fff;
+  --hero-ui-dim: rgba(255, 255, 255, 0.45);
+  --hero-ui-strong: rgba(255, 255, 255, 0.85);
+  --hero-ui-shadow: 0 1px 3px rgba(6, 10, 8, 0.6);
   position: relative;
   width: min(100%, 1300px);
   height: min(647px, 82svh);
@@ -1046,6 +1055,21 @@ p {
   overflow: hidden;
   background: var(--ink);
   isolation: isolate;
+}
+
+/* Headline/control tones adapt to bright slides without touching the photo. */
+.home-hero__slide[data-tone='ink'] {
+  --hero-copy: var(--ink);
+  --hero-copy-shadow:
+    0 1px 2px rgba(255, 255, 255, 0.75),
+    0 2px 10px rgba(255, 255, 255, 0.55);
+}
+
+.home-hero[data-active-tone='ink'] {
+  --hero-ui: var(--ink);
+  --hero-ui-dim: rgba(16, 22, 18, 0.35);
+  --hero-ui-strong: rgba(16, 22, 18, 0.7);
+  --hero-ui-shadow: 0 1px 2px rgba(255, 255, 255, 0.85);
 }
 
 .home-hero__slides {
@@ -1093,16 +1117,14 @@ p {
 .home-hero__title {
   font-family: var(--font-sans);
   font-weight: 400;
-  font-size: 2.75rem;
+  font-size: 40px;
   line-height: 1.2;
   letter-spacing: -0.035em;
   max-width: 16ch;
   margin: 0;
   text-wrap: balance;
-  text-shadow:
-    0 1px 2px rgba(6, 10, 8, 0.92),
-    0 2px 8px rgba(6, 10, 8, 0.8),
-    0 10px 36px rgba(6, 10, 8, 0.6);
+  color: var(--hero-copy);
+  text-shadow: var(--hero-copy-shadow);
 }
 
 .home-hero__cta {
@@ -1144,7 +1166,7 @@ p {
   display: flex;
   align-items: center;
   gap: 9px;
-  filter: drop-shadow(0 1px 3px rgba(6, 10, 8, 0.6));
+  filter: drop-shadow(var(--hero-ui-shadow));
 }
 
 .home-hero__dot {
@@ -1153,17 +1175,17 @@ p {
   padding: 0;
   border: 0;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.45);
+  background: var(--hero-ui-dim);
   transition: width 0.3s var(--ease), background 0.3s var(--ease);
 }
 
 .home-hero__dot[aria-current='true'] {
   width: 44px;
-  background: #fff;
+  background: var(--hero-ui);
 }
 
 .home-hero__dot:hover {
-  background: rgba(255, 255, 255, 0.85);
+  background: var(--hero-ui-strong);
 }
 
 .home-hero__pause {
@@ -1175,7 +1197,7 @@ p {
   border: 0;
   border-radius: 999px;
   background: transparent;
-  color: #fff;
+  color: var(--hero-ui);
   cursor: pointer;
   opacity: 0.7;
   transition: opacity 0.3s var(--ease);
@@ -1222,7 +1244,7 @@ p {
 }
 
 .home-hero__pause:focus-visible {
-  outline: 2px solid #fff;
+  outline: 2px solid var(--hero-ui);
   outline-offset: 2px;
 }
 
@@ -1542,6 +1564,49 @@ p {
   margin-top: 10px;
   padding-top: 26px;
   border-top: 1px solid var(--line);
+}
+
+/* ---------- Practice areas ---------- */
+
+.practice-areas__title {
+  margin-bottom: clamp(30px, 4vw, 56px);
+}
+
+.practice-areas__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(8px, 1vw, 16px);
+}
+
+.practice-areas__item {
+  margin: 0;
+}
+
+.practice-areas__media {
+  aspect-ratio: 3 / 2;
+  overflow: hidden;
+  background: var(--paper-deep);
+}
+
+.practice-areas__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.8s var(--ease-out);
+}
+
+.practice-areas__item:hover .practice-areas__media img {
+  transform: scale(1.03);
+}
+
+.practice-areas__caption {
+  display: block;
+  margin-top: 16px;
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.4;
+  text-align: center;
+  color: var(--ink);
 }
 
 /* ---------- Expertise list ---------- */
@@ -3535,9 +3600,39 @@ html.js [data-reveal='fade'] {
   }
 
   .home-hero__title {
-    font-size: 2.75rem;
+    font-size: 40px;
     line-height: 1.2;
     max-width: 12ch;
+  }
+
+  /* Per-slide mobile tones: the crop can change what sits behind the copy. */
+  .home-hero__slide[data-tone-sm='ink'] {
+    --hero-copy: var(--ink);
+    --hero-copy-shadow:
+      0 1px 2px rgba(255, 255, 255, 0.75),
+      0 2px 10px rgba(255, 255, 255, 0.55);
+  }
+
+  .home-hero__slide[data-tone-sm='light'] {
+    --hero-copy: #fff;
+    --hero-copy-shadow:
+      0 1px 2px rgba(6, 10, 8, 0.92),
+      0 2px 8px rgba(6, 10, 8, 0.8),
+      0 10px 36px rgba(6, 10, 8, 0.6);
+  }
+
+  .home-hero[data-active-tone-sm='ink'] {
+    --hero-ui: var(--ink);
+    --hero-ui-dim: rgba(16, 22, 18, 0.35);
+    --hero-ui-strong: rgba(16, 22, 18, 0.7);
+    --hero-ui-shadow: 0 1px 2px rgba(255, 255, 255, 0.85);
+  }
+
+  .home-hero[data-active-tone-sm='light'] {
+    --hero-ui: #fff;
+    --hero-ui-dim: rgba(255, 255, 255, 0.45);
+    --hero-ui-strong: rgba(255, 255, 255, 0.85);
+    --hero-ui-shadow: 0 1px 3px rgba(6, 10, 8, 0.6);
   }
 
   .home-hero__cta {
@@ -3568,6 +3663,11 @@ html.js [data-reveal='fade'] {
     grid-template-columns: 1fr;
     gap: 18px;
     margin-bottom: 30px;
+  }
+
+  .practice-areas__grid {
+    grid-template-columns: 1fr;
+    gap: 28px;
   }
 
   .section-head__aside {

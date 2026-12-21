@@ -30,5 +30,6 @@ pnpm-debug.log*
 qa/
 
 # Raw assets and working files
+newpics/
 raw-assets/
 content-raw/

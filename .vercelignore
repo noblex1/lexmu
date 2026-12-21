@@ -1,0 +1,11 @@
+# Raw source photos and working files are not needed to build the site.
+# Processed, build-ready images live in src/assets/ and public/.
+newpics/
+raw-assets/
+content-raw/
+qa/
+
+# Local build output and dependencies
+dist/
+.astro/
+node_modules/

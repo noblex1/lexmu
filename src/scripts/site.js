@@ -30,6 +30,9 @@ function initHeroCarousel() {
       if (i === index) dot.setAttribute('aria-current', 'true');
       else dot.removeAttribute('aria-current');
     });
+    const active = slides[index];
+    root.dataset.activeTone = active?.dataset.ui ?? 'light';
+    root.dataset.activeToneSm = active?.dataset.uiSm ?? active?.dataset.ui ?? 'light';
   };
 
   const stop = () => {

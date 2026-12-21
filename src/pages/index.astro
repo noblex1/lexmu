@@ -5,10 +5,21 @@ import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Icon from '../components/Icon.astro';
 import { site, memberships, testimonials, firmFacts, formatDate } from '../data/site';
-import heroGatehouseImage from '../assets/site/hero-gatehouse.jpg';
-import heroAntarcticImage from '../assets/site/hero-antarctic-peaks.jpg';
-import heroIceImage from '../assets/site/hero-ice-floes.jpg';
-import heroDesertImage from '../assets/site/hero-desert-dunes.jpg';
+import heroWindImage from '../assets/site/hero-wind-turbines.jpg';
+import heroGlassGridImage from '../assets/site/hero-glass-grid.jpg';
+import heroBlueFacadeImage from '../assets/site/hero-blue-facade.jpg';
+import heroGlassTowersImage from '../assets/site/hero-glass-towers.jpg';
+import heroMonochromeFacadeImage from '../assets/site/hero-monochrome-facade.jpg';
+import heroWaveFacadeImage from '../assets/site/hero-wave-facade.jpg';
+import heroCurvedTowerImage from '../assets/site/hero-curved-tower.jpg';
+import heroSteelAtriumImage from '../assets/site/hero-steel-atrium.jpg';
+import heroFinFacadeImage from '../assets/site/hero-fin-facade.jpg';
+import heroSkylineUpwardImage from '../assets/site/hero-skyline-upward.jpg';
+import heroCloudReflectionImage from '../assets/site/hero-cloud-reflection.jpg';
+import heroCurvedBlockImage from '../assets/site/hero-curved-block.jpg';
+import heroFourTowersImage from '../assets/site/hero-four-towers.jpg';
+import practiceCorporateImage from '../assets/site/practice-corporate-commercial.jpg';
+import practiceCapitalImage from '../assets/site/practice-financial-capital-markets.jpg';
 import affiliationImage from '../assets/site/office-entrance.jpg';
 
 const [people, insights, events, expertise] = await Promise.all([
@@ -43,6 +54,8 @@ const websiteSchema = {
   },
 };
 
+type Tone = 'light' | 'ink';
+
 type HeroSlide = {
   title: string;
   cta: string;
@@ -51,54 +64,156 @@ type HeroSlide = {
   alt: string;
   focus?: string;
   focusSm?: string;
+  tone?: Tone;
+  toneSm?: Tone;
+  ui?: Tone;
+  uiSm?: Tone;
 };
 
 const heroSlides: HeroSlide[] = [
   {
-    title: 'Structured for complexity.',
-    cta: 'About the firm',
-    href: '/firm',
-    image: heroGatehouseImage,
-    alt: 'Honey-stone collegiate gatehouse with twin turrets, a carved statue and heraldic crest beneath a blue sky',
-    focus: '50% 0%',
-    focusSm: '0% 50%',
-  },
-  {
     title: 'Counsel across horizons.',
     cta: 'Explore our expertise',
     href: '/expertise',
-    image: heroAntarcticImage,
-    alt: 'Snow-covered mountain peaks rising from icy water',
+    image: heroWindImage,
+    alt: 'Wind turbines rising above forested hills and hazy ridgelines beneath a soft evening sky',
+    tone: 'light',
+    toneSm: 'ink',
+  },
+  {
+    title: 'Clarity in every detail.',
+    cta: 'Read our insights',
+    href: '/insights',
+    image: heroGlassGridImage,
+    alt: 'Looking up at a gridded glass curtain wall glowing pale aqua',
+    tone: 'ink',
+    toneSm: 'ink',
+    ui: 'ink',
+    uiSm: 'ink',
+  },
+  {
+    title: 'Precision in every line.',
+    cta: 'Explore our expertise',
+    href: '/expertise',
+    image: heroBlueFacadeImage,
+    alt: 'Curved reflective steel façade in deep blue with repeating vertical ribs',
     focus: '50% 100%',
+  },
+  {
+    title: 'Built for what’s next.',
+    cta: 'About the firm',
+    href: '/firm',
+    image: heroGlassTowersImage,
+    alt: 'Glass office towers rising into a vivid blue sky',
+    focus: '50% 100%',
+    focusSm: '100% 50%',
   },
   {
     title: 'Clarity under pressure.',
     cta: 'Read our insights',
     href: '/insights',
-    image: heroIceImage,
-    alt: 'Fragments of white sea ice floating on dark water',
-    focus: '50% 100%',
-    focusSm: '0% 50%',
+    image: heroMonochromeFacadeImage,
+    alt: 'Monochrome view of a white perforated façade rising against a grey sky',
+    tone: 'ink',
+    toneSm: 'ink',
+    ui: 'ink',
+    uiSm: 'ink',
+  },
+  {
+    title: 'Strength in structure.',
+    cta: 'Explore our expertise',
+    href: '/expertise',
+    image: heroWaveFacadeImage,
+    alt: 'Wave-like tiers of a monochrome façade against an overcast sky',
+    focusSm: '100% 50%',
+  },
+  {
+    title: 'A higher standard.',
+    cta: 'About the firm',
+    href: '/firm',
+    image: heroCurvedTowerImage,
+    alt: 'Sweeping curved white tower against a clear blue sky',
   },
   {
     title: 'Depth that endures.',
     cta: 'Meet our people',
     href: '/people',
-    image: heroDesertImage,
-    alt: 'Rippled red sand dunes beneath a clear blue sky',
+    image: heroSteelAtriumImage,
+    alt: 'Arched steel and glass atrium framing a bright skylight',
+    focus: '50% 0%',
+    focusSm: '0% 50%',
+    ui: 'ink',
+    uiSm: 'light',
+  },
+  {
+    title: 'Order in complexity.',
+    cta: 'Explore our expertise',
+    href: '/expertise',
+    image: heroFinFacadeImage,
+    alt: 'Monochrome façade of repeating concrete fins and glass',
+  },
+  {
+    title: 'Poised for what’s next.',
+    cta: 'Read our insights',
+    href: '/insights',
+    image: heroSkylineUpwardImage,
+    alt: 'Glass office towers and a pale sky seen looking straight up',
+    focusSm: '75% 50%',
+    tone: 'ink',
+    toneSm: 'light',
+    ui: 'ink',
+    uiSm: 'light',
+  },
+  {
+    title: 'Open to new horizons.',
+    cta: 'View our events',
+    href: '/events',
+    image: heroCloudReflectionImage,
+    alt: 'Reflected clouds in the glass of a towering office building',
+    focus: '50% 100%',
+    focusSm: '0% 50%',
+    toneSm: 'ink',
+  },
+  {
+    title: 'Progress with principle.',
+    cta: 'About the firm',
+    href: '/firm',
+    image: heroCurvedBlockImage,
+    alt: 'Curved glass office building in black and white beneath dramatic clouds',
+    focusSm: '0% 50%',
+    toneSm: 'ink',
+  },
+  {
+    title: 'Elevated perspective.',
+    cta: 'Get in touch',
+    href: '/contact',
+    image: heroFourTowersImage,
+    alt: 'Four glass towers framing a grey sky in black and white',
+    focus: '50% 100%',
+    focusSm: '0% 50%',
   },
 ];
 ---
 
 <BaseLayout schema={websiteSchema}>
   <!-- ============ HERO ============ -->
-  <section class="home-hero" aria-label="Lex Mundus &amp; Cencla" data-hero-carousel>
+  <section
+    class="home-hero"
+    aria-label="Lex Mundus &amp; Cencla"
+    data-hero-carousel
+    data-active-tone={heroSlides[0].ui ?? 'light'}
+    data-active-tone-sm={heroSlides[0].uiSm ?? heroSlides[0].ui ?? 'light'}
+  >
     <h1 class="sr-only">Lex Mundus &amp; Cencla — Attorneys at Law and Security Consultants</h1>
     <div class="home-hero__slides">
       {heroSlides.map((slide, i) => (
         <div
           class:list={['home-hero__slide', { 'is-active': i === 0 }]}
           data-hero-slide
+          data-tone={slide.tone ?? 'light'}
+          data-tone-sm={slide.toneSm ?? slide.tone ?? 'light'}
+          data-ui={slide.ui ?? 'light'}
+          data-ui-sm={slide.uiSm ?? slide.ui ?? 'light'}
           aria-hidden={i === 0 ? 'false' : 'true'}
           style={
             slide.focus
@@ -112,7 +227,7 @@ const heroSlides: HeroSlide[] = [
               alt={slide.alt}
               widths={[720, 1080, 1600]}
               sizes="(max-width: 1300px) 100vw, 1300px"
-              loading="eager"
+              loading={i === 0 ? 'eager' : 'lazy'}
               fetchpriority={i === 0 ? 'high' : 'low'}
               format="webp"
               quality={78}
@@ -197,6 +312,47 @@ const heroSlides: HeroSlide[] = [
             <span class="fact__label">{fact.label}</span>
           </div>
         ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PRACTICE AREAS ============ -->
+  <section class="section practice-areas" aria-labelledby="practice-areas-title">
+    <div class="container">
+      <h2 class="practice-areas__title" id="practice-areas-title" data-reveal>Our Practice Areas</h2>
+
+      <div class="practice-areas__grid" data-reveal-group>
+        <figure class="practice-areas__item" data-reveal>
+          <div class="practice-areas__media">
+            <Image
+              src={practiceCorporateImage}
+              alt="Glass office towers rising into a vivid blue sky"
+              widths={[640, 960, 1280]}
+              sizes="(max-width: 760px) 100vw, 640px"
+              format="webp"
+              quality={78}
+            />
+          </div>
+          <figcaption class="practice-areas__caption">
+            Corporate, Employment &amp; Commercial Agreements
+          </figcaption>
+        </figure>
+
+        <figure class="practice-areas__item" data-reveal>
+          <div class="practice-areas__media">
+            <Image
+              src={practiceCapitalImage}
+              alt="Glass office towers and a pale sky seen looking straight up"
+              widths={[640, 960, 1280]}
+              sizes="(max-width: 760px) 100vw, 640px"
+              format="webp"
+              quality={78}
+            />
+          </div>
+          <figcaption class="practice-areas__caption">
+            Debt Recovery, Financial Crime &amp; Capital Markets
+          </figcaption>
+        </figure>
       </div>
     </div>
   </section>
