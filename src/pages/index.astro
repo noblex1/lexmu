@@ -33,10 +33,17 @@ const [people, insights, events, expertise] = await Promise.all([
   getCollection('expertise'),
 ]);
 
-const lawyers = people
-  .filter((p) => p.data.group === 'lawyers')
-  .sort((a, b) => a.data.order - b.data.order);
-const featuredPeople = lawyers.slice(0, 4);
+const featuredPersonIds = [
+  'kwadwo-appiagyei-atua',
+  'osei-bonsu-dickson',
+  'dominic-osei-kwadwo',
+  'elorm-fugar',
+  'francesco-campangna',
+];
+const featuredPeople = featuredPersonIds.flatMap((id) => {
+  const person = people.find((p) => p.id === id);
+  return person ? [person] : [];
+});
 
 const allExpertise = expertise.sort((a, b) => a.data.order - b.data.order);
 
@@ -531,7 +538,7 @@ const heroSlides: HeroSlide[] = [
         </div>
       </div>
 
-      <div class="people-grid" data-reveal-group>
+      <div class="people-grid people-grid--featured" data-reveal-group>
         {featuredPeople.map((person) => (
           <a class="person-card" href={`/people/${person.id}`} data-reveal>
             <div class="person-card__media">
